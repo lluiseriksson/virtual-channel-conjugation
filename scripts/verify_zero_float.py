@@ -949,6 +949,8 @@ def verify_lemma31_abstract_projection_identities():
 def verify_universal_polynomial_identities(basis, labels):
     """Certify Table 2 (primal) and all 36 Table 3 (dual slack) identities universally in Q[dA, dB]."""
     M_act, y_act, tp_vec, C_caus = build_action_and_causality_poly(basis)
+    # Rows 8 and 9 (zero-based) are identically equal in Q[dA, dB] by transpose symmetry on the 18-dim real symmetric space:
+    assert M_act[8] == M_act[9], "Expected duplicate canonical rows 8 and 9 on real symmetric space"
 
     # --- 1) Universal Primal Identities (clear common denom D_P = 4*(dA+1)*(dA+2)*dB^2*(dB+1)) ---
     D_P = 4 * (DA + 1) * (DA + 2) * (DB ** 2) * (DB + 1)

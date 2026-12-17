@@ -16,8 +16,12 @@ jobs:
           python-version: "3.12"
       - name: Install numerical test dependencies
         run: python -m pip install --upgrade pip pytest numpy scipy
+      - name: Verify committed SHA256SUMS before regeneration
+        run: sha256sum -c SHA256SUMS
       - name: Layer 1 - Zero-float exact-rational certificates (AST=(0,0,0))
-        run: python -W error scripts/verify_zero_float.py
+        run: |
+          python -W error scripts/verify_zero_float.py
+          git diff --exit-code certificates/
       - name: Layer 2 - Independent matrix-level pytest suite
         run: pytest -v -W error tests/test_suite.py
 
