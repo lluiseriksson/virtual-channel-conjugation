@@ -3,7 +3,9 @@
   "basis_dim": 18,
   "canonical_diagrams_count": 13,
   "certificate": "C01",
-  "generic_action_rank_exact_Q": 12,
+  "duplicate_rows_8_eq_9_symbolic_Q_dA_dB": true,
+  "generic_action_rank_exact_Q_33": 12,
+  "generic_action_rank_exact_Q_55": 12,
   "labels": [
     "(T0,T0)",
     "(T0,M0)",

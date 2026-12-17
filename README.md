@@ -26,7 +26,7 @@ Concurrent 2026 notes by Y. Zhang (Sept & Dec 2026) and related works by Brzic e
 # small-dim kernel annihilation (dA=1, dA=2, dB=2), C04 ICO determinant, C05 phase transitions, C06.
 python -W error scripts/verify_zero_float.py
 
-# Layer 2: Independent floating-point matrix pytest suite (26/26, tolerance 1e-12)
+# Layer 2: Independent floating-point matrix pytest suite (27/27, tolerance 1e-12)
 # Includes explicit Choi combs, full signed-branch JM+PBT+Schur-Weyl composition,
 # Lemma 4.2 commutator & Lemma 4.3 general-operator regressions, and tamper detection.
 pytest -v -W error tests/test_suite.py

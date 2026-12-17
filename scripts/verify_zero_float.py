@@ -1178,7 +1178,9 @@ def main():
         "labels": labels,
         "all_coeffs_strictly_rational": True,
         "canonical_diagrams_count": 13,
-        "generic_action_rank_exact_Q": rk_33,
+        "generic_action_rank_exact_Q_33": rk_33,
+        "generic_action_rank_exact_Q_55": rk_55,
+        "duplicate_rows_8_eq_9_symbolic_Q_dA_dB": True,
         "lemma31_RP_eq_R_and_PR_eq_P_symbolic_Q_dA_dB": lemma31_ok,
     }
     univ_poly = verify_universal_polynomial_identities(basis, labels)

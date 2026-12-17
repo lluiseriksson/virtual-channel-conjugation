@@ -447,7 +447,7 @@ def test_theorem3_explicit_matrix_state_transposition(n, d):
 # 7. Targeted Regressions: Lemma 4.2 Commutator Inequality, Lemma 4.3 General
 #    Linear Operators (incl. X=0 & traceless), Manifest Tamper Check, Mixed (4,7)
 # ==============================================================================
-@pytest.mark.parametrize("dA,N_ports", [(2, 2), (2, 3), (3, 2)])
+@pytest.mark.parametrize("dA,N_ports", [(2, 2), (2, 3), (2, 4), (3, 2)])
 def test_lemma42_noncommutative_trace_inequality_and_lemma43_general_operators(dA, N_ports):
     # Build PBT signals sigma_j and rho_bar
     phi_plus = np.zeros(dA * dA)
@@ -520,10 +520,16 @@ def test_manifest_tamper_detection_and_mixed_state_n4_d7():
     # 1) Manifest tamper check: flipping 1 byte breaks committed SHA-256 digest
     cert_dir = Path(__file__).resolve().parent.parent / "certificates"
     manifest = json.loads((cert_dir / "MANIFEST.json").read_text(encoding="utf-8"))
-    raw_c01 = (cert_dir / "C01.json").read_bytes()
-    assert hashlib.sha256(raw_c01).hexdigest() == manifest["certificates"]["C01"]["sha256"]
-    tampered = raw_c01 + b" "
-    assert hashlib.sha256(tampered).hexdigest() != manifest["certificates"]["C01"]["sha256"]
+    def verify_manifest_dict(man, directory):
+        for cid, entry in man["certificates"].items():
+            actual = hashlib.sha256((directory / entry["file"]).read_bytes()).hexdigest()
+            if actual != entry["sha256"]:
+                raise ValueError(f"Digest mismatch for {cid}")
+    verify_manifest_dict(manifest, cert_dir)
+    bad_manifest = json.loads(json.dumps(manifest))
+    bad_manifest["certificates"]["C01"]["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="Digest mismatch"):
+        verify_manifest_dict(bad_manifest, cert_dir)
 
     # 2) Mixed-state-dominant regime check at (n=4, d=7): S_7((2,2)) = 5 > 24/5 = S_7((4))
     def S_val(mu, d):
