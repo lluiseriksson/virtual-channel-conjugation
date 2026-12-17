@@ -42,7 +42,7 @@ jobs:
           import re, sys
           txt = open("axioms.out").read()
           lines = [l.strip() for l in txt.splitlines() if "depends on axioms:" in l]
-          assert len(lines) == 41, f"Expected 39 audited theorems, got {len(lines)}"
+          assert len(lines) == 41, f"Expected 41 audited theorems, got {len(lines)}"
           allowed = {"propext", "Quot.sound"}
           for l in lines:
               m = re.search(r"\[(.*)\]", l)

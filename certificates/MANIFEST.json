@@ -7,7 +7,7 @@
   "certificates": {
     "C01": {
       "file": "C01.json",
-      "sha256": "945574be216b4a405f13e2d48f7cec04b482345cc7d6f52bbfa31f1fae508052"
+      "sha256": "66794a51974a387734580fe4f9dd6a8d0268f3501ae5ddb3b5592992a1ed964b"
     },
     "C02": {
       "file": "C02.json",

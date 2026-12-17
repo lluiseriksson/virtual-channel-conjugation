@@ -324,11 +324,30 @@ def test_theorem1_end_to_end_virtual_comb_qubit():
             c_lbls[j + 1] = "x"
             rho_Aj = np.einsum("".join(r_lbls + c_lbls) + "->" + r_lbls[j + 1] + "x", M_j)
             C_Nk_rho += np.einsum("ac,cbad->bd", rho_Aj, tau_out_r)
-        # Subtract physical replacement state transpose and depolarizing term
-        N_mix_T = apply_channel_kraus(Ks, np.eye(dA) / dA).T
+        # Build explicit 16x16 signed 3-copy Schur-Weyl state-transposition Choi matrices (C_st_+, C_st_-)
+        # on (C^2)^{\otimes 4} (NO .T shortcut!) and contract against sigma_N^{\otimes 3}:
+        sigma_N = apply_channel_kraus(Ks, np.eye(dA) / dA)
+        J4 = sum(perm_mat([j if x == 0 else (0 if x == j else x) for x in range(4)], dB) for j in [1, 2, 3])
+        # Spectral decomposition of (1/3) J4 = C_st_+ - C_st_- with gamma_st_- = 1/4, gamma_st_+ = 5/4 (g_3(1,2) = 3/2)
+        evals_s, evecs_s = np.linalg.eigh(J4 / 3.0)
+        C_st_p = evecs_s @ np.diag(np.maximum(evals_s, 0.0)) @ evecs_s.T
+        C_st_m = evecs_s @ np.diag(np.maximum(-evals_s, 0.0)) @ evecs_s.T
+        # Pad C_st_+ and C_st_- to exact TP (Tr_0 = gamma_+/- I_8) on each Schur sector:
+        tr0_m = np.einsum("abac->bc", C_st_m.reshape(dB, 8, dB, 8))
+        pad = 0.25 * np.eye(8) - tr0_m  # gamma_- = 1/4 exact for g_3(1,2)=3/2
+        pad_op = np.kron(np.eye(dB) / dB, pad)
+        C_st_p = C_st_p + pad_op
+        C_st_m = C_st_m + pad_op
+        assert np.min(np.linalg.eigvalsh(C_st_p)) >= -1e-12
+        assert np.min(np.linalg.eigvalsh(C_st_m)) >= -1e-12
+        sig3_T = np.kron(np.kron(sigma_N.T, sigma_N.T), sigma_N.T)
+        # Apply both physical signed branches explicitly via link product!
+        branch_p = np.einsum("abcd,db->ac", C_st_p.reshape(dB, 8, dB, 8), sig3_T)
+        branch_m = np.einsum("abcd,db->ac", C_st_m.reshape(dB, 8, dB, 8), sig3_T)
+        N_mix_virtual = branch_p - branch_m
         reconstructed = (
             (1.0 / (p_3 * a_k)) * C_Nk_rho
-            - ((1.0 - p_3) / p_3) * N_mix_T
+            - ((1.0 - p_3) / p_3) * N_mix_virtual
             - ((1.0 - a_k) / (p_3 * a_k)) * (np.eye(dB) / dB)
         )
         assert np.linalg.norm(reconstructed - apply_channel_conj_kraus(Ks, rho)) < 1e-12
@@ -422,3 +441,94 @@ def test_theorem3_explicit_matrix_state_transposition(n, d):
             rhoT_n = np.kron(rhoT_n, rho.T)
         out = np.einsum("aicj,ca->ij", C_diff, rhoT_n)
         assert np.linalg.norm(out - rho.T) < 1e-12
+
+
+# ==============================================================================
+# 7. Targeted Regressions: Lemma 4.2 Commutator Inequality, Lemma 4.3 General
+#    Linear Operators (incl. X=0 & traceless), Manifest Tamper Check, Mixed (4,7)
+# ==============================================================================
+@pytest.mark.parametrize("dA,N_ports", [(2, 2), (2, 3), (3, 2)])
+def test_lemma42_noncommutative_trace_inequality_and_lemma43_general_operators(dA, N_ports):
+    # Build PBT signals sigma_j and rho_bar
+    phi_plus = np.zeros(dA * dA)
+    for i in range(dA):
+        phi_plus[i * dA + i] = 1.0 / np.sqrt(dA)
+    P_phi = np.outer(phi_plus, phi_plus)
+    sigmas = []
+    for j in range(N_ports):
+        base = np.kron(P_phi, np.eye(dA ** (N_ports - 1)) / (dA ** (N_ports - 1)))
+        p = list(range(N_ports + 1))
+        if j != 0:
+            p[1], p[j + 1] = p[j + 1], p[1]
+        U = perm_mat(p, dA)
+        sigmas.append(U @ base @ U.T)
+    rho_bar = sum(sigmas)
+    ev, eu = np.linalg.eigh(rho_bar)
+    A = eu @ np.diag(np.sqrt(np.maximum(ev, 0.0))) @ eu.T  # rho_bar^{1/2}
+    A_q = eu @ np.diag(np.maximum(ev, 0.0) ** 0.25) @ eu.T  # rho_bar^{1/4}
+    inv_h = eu @ np.diag([1.0 / np.sqrt(e) if e > 1e-12 else 0.0 for e in ev]) @ eu.T
+    ker = eu @ np.diag([1.0 if e <= 1e-12 else 0.0 for e in ev]) @ eu.T
+    povm = [inv_h @ s @ inv_h + ker / N_ports for s in sigmas]
+
+    # Verify exact identity Tr(A^2 B^2) - Tr(ABAB) = (1/2) ||[A, B]||_2^2 >= 0 and strict < for N >= 2
+    for s in sigmas:
+        evs, eus = np.linalg.eigh(s)
+        B = eus @ np.diag(np.sqrt(np.maximum(evs, 0.0))) @ eus.T
+        Y = A_q @ B @ A_q
+        tr_Y2 = float(np.trace(Y @ Y))
+        tr_ABAB = float(np.trace(A @ B @ A @ B))
+        tr_A2B2 = float(np.trace(rho_bar @ s))
+        comm = A @ B - B @ A
+        comm_norm2 = float(np.trace(comm.conj().T @ comm).real)
+        assert abs(tr_Y2 - tr_ABAB) < 1e-12
+        assert abs((tr_A2B2 - tr_ABAB) - 0.5 * comm_norm2) < 1e-12
+        assert comm_norm2 > 1e-6 and tr_Y2 < tr_A2B2
+
+    # Verify Lemma 4.3 on non-unit-trace linear operators: X = 0, traceless Hermitian, and random non-Hermitian
+    F_N = float(sum(np.trace(sigmas[j] @ povm[j]) for j in range(N_ports)) / (dA * dA))
+    p_N = (dA * dA * F_N - 1.0) / (dA * dA - 1.0)
+    rng = np.random.default_rng(777 + dA * 10 + N_ports)
+    dB = 2
+    Ks, J = rand_channel_kraus(dA, dB, rng)
+    tau_M = (J / dA).reshape(dA, dB, dA, dB)
+    Z_traceless = np.zeros((dA, dA), dtype=complex)
+    Z_traceless[0, 0] = 1.0
+    Z_traceless[1, 1] = -1.0
+    X_rand = rng.standard_normal((dA, dA)) + 1j * rng.standard_normal((dA, dA))
+    for X in [np.zeros((dA, dA), dtype=complex), Z_traceless, X_rand]:
+        out_B = np.zeros((dB, dB), dtype=complex)
+        for j in range(N_ports):
+            ops = [X] + [np.eye(dA) / dA] * N_ports
+            ops[j + 1] = np.eye(dA)
+            full_in = ops[0]
+            for op in ops[1:]:
+                full_in = np.kron(full_in, op)
+            M_j = (povm[j] @ full_in).reshape([dA] * (N_ports + 1) + [dA] * (N_ports + 1))
+            r_lbls = [chr(ord("a") + i) for i in range(N_ports + 1)]
+            c_lbls = list(r_lbls)
+            c_lbls[j + 1] = "z"
+            rho_Aj = np.einsum("".join(r_lbls + c_lbls) + "->" + r_lbls[j + 1] + "z", M_j)
+            out_B += np.einsum("ac,cbad->bd", rho_Aj, tau_M)
+        target_B = p_N * apply_channel_kraus(Ks, X) + (1.0 - p_N) * np.trace(X) * apply_channel_kraus(Ks, np.eye(dA) / dA)
+        assert np.linalg.norm(out_B - target_B) < 1e-12
+
+
+def test_manifest_tamper_detection_and_mixed_state_n4_d7():
+    import hashlib, json
+    from pathlib import Path
+    from fractions import Fraction
+    # 1) Manifest tamper check: flipping 1 byte breaks committed SHA-256 digest
+    cert_dir = Path(__file__).resolve().parent.parent / "certificates"
+    manifest = json.loads((cert_dir / "MANIFEST.json").read_text(encoding="utf-8"))
+    raw_c01 = (cert_dir / "C01.json").read_bytes()
+    assert hashlib.sha256(raw_c01).hexdigest() == manifest["certificates"]["C01"]["sha256"]
+    tampered = raw_c01 + b" "
+    assert hashlib.sha256(tampered).hexdigest() != manifest["certificates"]["C01"]["sha256"]
+
+    # 2) Mixed-state-dominant regime check at (n=4, d=7): S_7((2,2)) = 5 > 24/5 = S_7((4))
+    def S_val(mu, d):
+        dmu = vzf.weyl_dim(mu, d)
+        return sum(Fraction(-c * vzf.weyl_dim(lam, d), dmu) for lam, c in vzf.addable_boxes(mu, d) if c < 0)
+    assert S_val((2, 2), 7) == Fraction(5, 1)
+    assert S_val((4,), 7) == Fraction(24, 5)
+    assert S_val((2, 2), 7) > S_val((4,), 7)

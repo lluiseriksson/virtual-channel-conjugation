@@ -624,6 +624,13 @@ def verify_c05_state_transposition():
         return sum(Fraction(-c * weyl_dim(lam, d_val), dmu) for lam, c in addable_boxes(mu, d_val) if c < 0)
     assert S_val((4, 4), 4) == S_val((8,), 4) == Fraction(8, 3)
     assert S_val((2, 2), 6) == S_val((4,), 6) == Fraction(4, 1)
+    # Exact d=4 mixed-sector maxima for n=4..8: 2, 32/15, 12/5, 5/2, 8/3
+    d4_mixed_max = {}
+    expected_d4_mixed = {4: Fraction(2), 5: Fraction(32, 15), 6: Fraction(12, 5), 7: Fraction(5, 2), 8: Fraction(8, 3)}
+    for n_val, exp_s in expected_d4_mixed.items():
+        mx = max(S_val(mu, 4) for mu in partitions(n_val, 4) if mu != (n_val,))
+        assert mx == exp_s, f"d=4 mixed max mismatch at n={n_val}: {mx} != {exp_s}"
+        d4_mixed_max[str(n_val)] = str(mx)
     # Verify two-row family mu=(ceil(n/2), floor(n/2)) strictly exceeds pure sector for all d in 4..10, n in n_crit(d)..20
     ncrit_map = {4: 9, 5: 6, 6: 5, 7: 4, 8: 4, 9: 4, 10: 4}
     for d_val, nc in ncrit_map.items():
@@ -828,6 +835,115 @@ def build_action_and_causality_poly(basis):
         C_caus[2][k] = sum((v1[i] * REPS_Q3[PERMS[i]][1][1][1][0] for i in range(6)), Poly2.const(0))
         C_caus[3][k] = sum((v1[i] * REPS_Q3[PERMS[i]][2][0] for i in range(6)), Poly2.const(0))
     return M_act, y_act, tp_vec, C_caus
+
+
+
+def exact_rank_Q(mat):
+    """Exact rank of a matrix over Q via Fraction Gaussian elimination."""
+    M = [[Fraction(x) for x in row] for row in mat]
+    m, n = len(M), len(M[0])
+    rk = 0
+    for col in range(n):
+        piv = None
+        for r in range(rk, m):
+            if M[r][col] != 0:
+                piv = r
+                break
+        if piv is None:
+            continue
+        M[rk], M[piv] = M[piv], M[rk]
+        pv = M[rk][col]
+        M[rk] = [x / pv for x in M[rk]]
+        for r in range(m):
+            if r != rk and M[r][col] != 0:
+                f = M[r][col]
+                M[r] = [M[r][j] - f * M[rk][j] for j in range(n)]
+        rk += 1
+    return rk
+
+
+def trace_replace_slot_perm(perm, slot: int):
+    """Apply normalized partial-trace-and-replacement d * D_r to a permutation in S_3.
+    Returns (contracted_perm, power_of_d): if perm fixes slot, power=1 and perm unchanged;
+    otherwise splice slot out (power=0) and fix slot in the resulting permutation.
+    Specifically: Tr_slot(P_perm) tensor I_slot = d^power * P_{new_perm}.
+    """
+    if perm[slot] == slot:
+        return (perm, 1)
+    # Find preimage u with perm[u] == slot; set new_perm[u] = perm[slot], new_perm[slot] = slot
+    u = perm.index(slot)
+    nxt = list(perm)
+    nxt[u] = perm[slot]
+    nxt[slot] = slot
+    return (tuple(nxt), 0)
+
+
+def verify_lemma31_abstract_projection_identities():
+    """Verify R * P_hat_ch == R and P_hat_ch * R == P_hat_ch identically in Q[dA, dB] on all 36 (p, q)."""
+    # Represent linear combinations of (ip, iq) in Q[dA, dB] as dict[(ip, iq), Poly2]
+    def add_lc(a, b, scale=None):
+        res = dict(a)
+        for k, v in b.items():
+            vv = v if scale is None else v * scale
+            nv = res.get(k, Poly2.const(0)) + vv
+            if nv == 0:
+                res.pop(k, None)
+            else:
+                res[k] = nv
+        return res
+
+    # On each slot r in {1, 2}, clear denom (dA * dB):
+    # dA * dB * Pi_TP_r = dA * dB * I - dA * (dB * D_B,r) + (dA * D_A,r) * (dB * D_B,r)
+    # Wait: D_A,r(p) = (1/dA) * dA^{powA} * p'  => dA * D_A,r(p) = dA^{powA} * p'
+    #       D_B,r(q) = (1/dB) * dB^{powB} * q'  => dB * D_B,r(q) = dB^{powB} * q'
+    def apply_Pi_scaled(lc, slot: int):
+        """Applies (dA * dB) * Pi_TP_slot to lc."""
+        out = {}
+        for (ip, iq), coeff in lc.items():
+            p, q = PERMS[ip], PERMS[iq]
+            p2, powA = trace_replace_slot_perm(p, slot)
+            q2, powB = trace_replace_slot_perm(q, slot)
+            ip2, iq2 = PERMS.index(p2), PERMS.index(q2)
+            # + dA * dB * (ip, iq)
+            out = add_lc(out, {(ip, iq): coeff * DA * DB})
+            # - dA * (dB^{powB}) * (ip, iq2)
+            out = add_lc(out, {(ip, iq2): -coeff * DA * (DB ** powB)})
+            # + (dA^{powA}) * (dB^{powB}) * (ip2, iq2)
+            out = add_lc(out, {(ip2, iq2): coeff * (DA ** powA) * (DB ** powB)})
+        return out
+
+    def apply_R_scaled(lc, slot: int):
+        """Applies dA * R_slot: if q[slot] == slot, applies dA * D_A,slot; else dA * I."""
+        out = {}
+        for (ip, iq), coeff in lc.items():
+            p, q = PERMS[ip], PERMS[iq]
+            if q[slot] == slot:
+                p2, powA = trace_replace_slot_perm(p, slot)
+                ip2 = PERMS.index(p2)
+                out = add_lc(out, {(ip2, iq): coeff * (DA ** powA)})
+            else:
+                out = add_lc(out, {(ip, iq): coeff * DA})
+        return out
+
+    # Check both slots r=1,2 and composed R = R1 R2, P = P1 P2 on all 36 basis elements (ip, iq)
+    for ip in range(6):
+        for iq in range(6):
+            e = {(ip, iq): Poly2.const(1)}
+            # P_hat_ch scaled by (dA*dB)^2; R scaled by dA^2
+            P_e = apply_Pi_scaled(apply_Pi_scaled(e, 1), 2)
+            R_e = apply_R_scaled(apply_R_scaled(e, 1), 2)
+            # Check R(P(e)) == (dA*dB)^2 * R(e)  (since P is scaled by (dA*dB)^2)
+            RP_e = apply_R_scaled(apply_R_scaled(P_e, 1), 2)
+            rhs1 = {k: v * (DA ** 2) * (DB ** 2) for k, v in R_e.items()}
+            assert RP_e == rhs1, f"R*P != R on ({ip},{iq})"
+            # Check P(R(e)) == dA^2 * P(e)  (since R is scaled by dA^2)
+            PR_e = apply_Pi_scaled(apply_Pi_scaled(R_e, 1), 2)
+            rhs2 = {k: v * (DA ** 2) for k, v in P_e.items()}
+            assert PR_e == rhs2, f"P*R != P on ({ip},{iq})"
+            # Also check commutation P1 P2 == P2 P1 and R1 R2 == R2 R1
+            assert P_e == apply_Pi_scaled(apply_Pi_scaled(e, 2), 1)
+            assert R_e == apply_R_scaled(apply_R_scaled(e, 2), 1)
+    return True
 
 
 def verify_universal_polynomial_identities(basis, labels):
@@ -1047,6 +1163,12 @@ def main():
     assert ast_res == (0, 0, 0), f"AST audit failed: {ast_res}"
 
     basis, labels = build_18_basis_exact()
+    M_act_33, _, _, _, _, _ = build_action_and_causality(basis, 3, 3)
+    M_act_55, _, _, _, _, _ = build_action_and_causality(basis, 5, 5)
+    rk_33 = exact_rank_Q(M_act_33)
+    rk_55 = exact_rank_Q(M_act_55)
+    assert rk_33 == 12 and rk_55 == 12
+    lemma31_ok = verify_lemma31_abstract_projection_identities()
     c01 = {
         "certificate": "C01",
         "title": "18-Dim Real Symmetric Subspace of 20-Dim S_3 x S_3 Commutant & 13 Canonical Diagrams (Generic Rank 12)",
@@ -1054,6 +1176,8 @@ def main():
         "labels": labels,
         "all_coeffs_strictly_rational": True,
         "canonical_diagrams_count": 13,
+        "generic_action_rank_exact_Q": rk_33,
+        "lemma31_RP_eq_R_and_PR_eq_P_symbolic_Q_dA_dB": lemma31_ok,
     }
     univ_poly = verify_universal_polynomial_identities(basis, labels)
     c02 = verify_c01_c02(basis)

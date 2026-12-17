@@ -3,6 +3,7 @@
   "basis_dim": 18,
   "canonical_diagrams_count": 13,
   "certificate": "C01",
+  "generic_action_rank_exact_Q": 12,
   "labels": [
     "(T0,T0)",
     "(T0,M0)",
@@ -23,5 +24,6 @@
     "(A0,M0)",
     "(A0,A0)"
   ],
+  "lemma31_RP_eq_R_and_PR_eq_P_symbolic_Q_dA_dB": true,
   "title": "18-Dim Real Symmetric Subspace of 20-Dim S_3 x S_3 Commutant & 13 Canonical Diagrams (Generic Rank 12)"
 }

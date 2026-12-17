@@ -63,18 +63,18 @@
 \maketitle
 
 \begin{abstract}
-We resolve the multi-slot sampling overhead problem for virtual complex conjugation of unknown quantum channels $\calN \mapsto \calN^*$, posed by Zhu et al.\ (arXiv:2602.05828, 2026; QIQCOP \texttt{op\_\allowbreak 06e9f0c7b3b62f3b}). Let $g_n^{\mathrm{par}}(d_A,d_B) \ge g_n^{\mathrm{seq}}(d_A,d_B) \ge g_n^{\mathrm{ICO}}(d_A,d_B)$ denote the minimum quasi-probability sampling overhead achievable using $n$ parallel, sequential, or indefinite-causal-order (ICO) queries to an arbitrary completely positive trace-preserving (CPTP) channel $\calN : \calL(\C^{d_A}) \to \calL(\C^{d_B})$, extending the single-slot law $g_1(d_A,d_B) = d_A(d_B-1)+1$. We prove four main theorems covering every finite $(d_A,d_B)$ and every slot number $n$:
+We advance the multi-slot sampling overhead problem for virtual complex conjugation of unknown quantum channels $\calN \mapsto \calN^*$ (posed as future work by Zhu et al., arXiv:2602.05828, 2026; cataloged as QIQCOP \texttt{op\_\allowbreak 06e9f0c7b3b62f3b}). Let $g_n^{\mathrm{par}}(d_A,d_B) \ge g_n^{\mathrm{seq}}(d_A,d_B) \ge g_n^{\mathrm{ICO}}(d_A,d_B)$ denote the minimum signed quasi-probability sampling overhead achievable using $n$ parallel, sequential, or deterministic indefinite-causal-order (ICO) queries to an arbitrary completely positive trace-preserving (CPTP) channel $\calN : \calL(\C^{d_A}) \to \calL(\C^{d_B})$, extending the single-slot law $g_1(d_A,d_B) = d_A(d_B-1)+1$ (with Monte Carlo variance scaling as $\gamma^2$ and total oracle calls as $n\gamma^2$). We establish four main theorems across finite dimensions $(d_A,d_B)$ and slot counts $n$, providing a self-contained partial resolution that introduces deterministic ICO analysis, a universal closed-form dual lower bound, and sharp mixed-state asymptotics:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Asymptotic Collapse to Unity (Theorem~\ref{thm:asymptotic}):} For every $d_A \ge 1$ and $d_B \ge 2$, $\inf_{n \ge 1} g_n^{\mathrm{par}}(d_A,d_B) = \lim_{n \to \infty} g_n^{\mathrm{par}}(d_A,d_B) = 1$, with an explicit parallel virtual comb achieving $g_n^{\mathrm{par}}(d_A,d_B) \le 1 + O(d_A^2 d_B / \sqrt{n})$. The proof combines a self-contained Jucys-Murphy physical state-transposition map valid for all $k \ge 1$, an elementary Cauchy-Schwarz fidelity bound for standard $N$-port teleportation, and an exact channel-linearity identity on Choi states.
-\item \textbf{Exact Two-Slot Architecture Collapse and Universal Rational Sandwich (Theorem~\ref{thm:two-slot}):} At $n = 2$, even arbitrary deterministic indefinite causal order provides zero advantage: $g_2^{\mathrm{ICO}}(d_A,d_B) = g_2^{\mathrm{seq}}(d_A,d_B) = g_2^{\mathrm{par}}(d_A,d_B)$ for all $d_A \ge 1, d_B \ge 2$, proved via an exact $4 \times 4$ determinant $\det M_{\mathrm{ICO}}(d_A) = 4(d_A+1)(d_A+2) > 0$ on the $18$-dimensional real symmetric subspace of the $20$-dimensional $U(d_A) \times U(d_B) \times S_2$ commutant. Explicit rank-1 closed-form primal and ICO dual witnesses establish the universal two-sided bound
+\item \textbf{Operational Parallel Convergence to Unity (Theorem~\ref{thm:asymptotic}):} For every $d_A \ge 1$ and $d_B \ge 2$, $\inf_{n \ge 1} g_n^{\mathrm{par}}(d_A,d_B) = \lim_{n \to \infty} g_n^{\mathrm{par}}(d_A,d_B) = 1$, realized by an explicit operational parallel virtual comb achieving $g_n^{\mathrm{par}}(d_A,d_B) \le 1 + O(d_A^2 d_B / \sqrt{n})$. The protocol combines an all-$k \ge 1$ Jucys-Murphy physical state-transposition map, a self-contained Cauchy-Schwarz fidelity bound for standard $N$-port teleportation (PBT), and exact PBT channel linearity on Choi states.
+\item \textbf{Exact Two-Slot ICO Architecture Collapse and Universal Rational Sandwich (Theorem~\ref{thm:two-slot}):} At $n = 2$, even arbitrary deterministic indefinite causal order gives zero overhead advantage: $g_2^{\mathrm{ICO}}(d_A,d_B) = g_2^{\mathrm{seq}}(d_A,d_B) = g_2^{\mathrm{par}}(d_A,d_B)$ for all $d_A \ge 1, d_B \ge 2$, proved via an exact $4 \times 4$ determinant $\det M_{\mathrm{ICO}}(d_A) = 4(d_A+1)(d_A+2) > 0$ on the $18$-dimensional abstract real symmetric subspace of the $20$-dimensional $U(d_A) \times U(d_B) \times S_2$ commutant. Pairing a closed-form parallel primal comb with a new universal closed-form ICO dual witness yields
 \[
 \frac{2(d_B^2-1)}{3 d_B}\, d_A + \frac{3 d_B}{2 d_B^2 + 1} \;\le\; g_2(d_A,d_B) \;\le\; \frac{2(d_B^2-1)}{3 d_B}\, d_A + \frac{d_B + 2}{3 d_B} \;<\; g_1(d_A,d_B),
 \]
-with uniform gap strictly below $1/3$ independent of $d_A$, exact large-$d_A$ slope $\frac{2(d_B^2-1)}{3 d_B}$, and the exact qubit-output law $g_2(d_A,2) = d_A + \frac{2}{3}$ for every $d_A \ge 1$.
-\item \textbf{Exact All-$(n,d)$ State-Preparation Law and Mixed-State Phase Transitions (Theorem~\ref{thm:state}):} For $d_A = 1$, Weyl polarization uniqueness gives an exact Schur-Weyl minimax formula for $g_n(1,d)$ across all $n \ge 1, d \ge 2$. We prove the exact laws $g_n(1,2) = 1 + \frac{2}{n+1}$ and $g_n(1,3) = 1 + \frac{4}{n+1}$ for all $n$, discover mixed-state phase transitions for every $d \ge 4$ with exact thresholds $n_{\mathrm{crit}}(4)=9$, $n_{\mathrm{crit}}(5)=6$, $n_{\mathrm{crit}}(6)=5$, and $n_{\mathrm{crit}}(d)=4$ for all $d \ge 7$, and give a sharp rational-function residue proof of $1 + \frac{2(d-1)}{n+1} \le g_n(1,d) \le 1 + \frac{2\lfloor d^2/4\rfloor}{n}$ with exact asymptotic limit $\lim_{n\to\infty} n(g_n(1,d)-1) = 2\lfloor d^2/4\rfloor$, sharpening the $O(d^2/n)$ bound of Brzi\'c et al.\ (arXiv:2603.23628v2) by an asymptotic factor of $4$.
-\item \textbf{Universal All-$n$, All-Architecture Lower Bound (Theorem~\ref{thm:universal-lb}):} For all $n \ge 1, d_A \ge 1, d_B \ge 2$, $g_n^{\mathrm{par}}(d_A,d_B) \ge g_n^{\mathrm{seq}}(d_A,d_B) \ge g_n^{\mathrm{ICO}}(d_A,d_B) \ge g_n(1,d_B) \ge 1 + \frac{2(d_B-1)}{n+1}$.
+with additive gap $\Delta_2(d_B) < 1/3$ pointwise for every finite $d_B \ge 2$ ($\sup_{d_B}\Delta_2(d_B) = 1/3$), exact large-$d_A$ slope $\frac{2(d_B^2-1)}{3 d_B}$, and the exact ICO qubit-output law $g_2^{\mathrm{ICO}}(d_A,2) = d_A + \frac{2}{3}$.
+\item \textbf{Sharp State-Preparation Residue Bound and Mixed-State Phase Transitions (Theorem~\ref{thm:state}):} For $d_A = 1$, Weyl polarization uniqueness yields the exact Schur-Weyl minimax formula for $g_n(1,d)$ across all $n \ge 1, d \ge 2$. We give an elementary Cauchy-residue proof of the sharp upper bound $g_n(1,d) \le 1 + \frac{2\lfloor d^2/4\rfloor}{n}$, establishing the exact universal asymptotic limit $\lim_{n\to\infty} n(g_n(1,d)-1) = 2\lfloor d^2/4\rfloor$ (improving the $2(d-1)^2/n$ bound of Brzi\'c et al., arXiv:2603.23628v2, by the factor $(d-1)^2/\lfloor d^2/4\rfloor \to 4$), and classify all first strict mixed-state phase-transition thresholds: $n_{\mathrm{crit}}(4)=9$, $n_{\mathrm{crit}}(5)=6$, $n_{\mathrm{crit}}(6)=5$, and $n_{\mathrm{crit}}(d)=4$ for all $d \ge 7$ (with exact adjacent ties at $(4,8)$ and $(6,4)$ and proved persistence for all $n \ge n_{\mathrm{crit}}(d)$).
+\item \textbf{Universal All-$n$, All-Architecture ICO Lower Bound (Theorem~\ref{thm:universal-lb}):} For all $n \ge 1, d_A \ge 1, d_B \ge 2$, $g_n^{\mathrm{par}}(d_A,d_B) \ge g_n^{\mathrm{seq}}(d_A,d_B) \ge g_n^{\mathrm{ICO}}(d_A,d_B) \ge g_n(1,d_B) \ge 1 + \frac{2(d_B-1)}{n+1}$.
 \end{enumerate}
-Every algebraic identity, positive-semidefiniteness certificate, and finite-dimensional verification is audited by a zero-float exact bivariate-polynomial engine over $\Q[d_A,d_B]$ (\texttt{AST=(0,0,0)}), an independent matrix-level \texttt{pytest} suite (22/22 passing), and a pure-\texttt{Init} Lean 4.36.0 formalization (44 theorems, 41 audited algebraic and inequality statements strictly within \{\texttt{propext}, \texttt{Quot.sound}\}).
+The algebraic identities, finite-dimensional tests, and scalar inequality cores are supported by a three-layer companion repository: a zero-float bivariate-polynomial verifier over $\Q[d_A,d_B]$ (\texttt{AST=(0,0,0)}), an independent matrix-level \texttt{pytest} suite (26/26 passing), and a pure-\texttt{Init} Lean 4.36.0 formalization of $44$ scalar algebraic and integer-inequality theorems ($41$ audited strictly within \{\texttt{propext}, \texttt{Quot.sound}\}).
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -86,18 +86,23 @@ Higher-order quantum transformations (quantum supermaps and quantum combs) manip
 \calN^*(X) := \bigl(\calN(X^*)\bigr)^* = \sum_i K_i^* X (K_i^*)^\dagger
 \qquad \text{whenever } \calN(X) = \sum_i K_i X K_i^\dagger.
 \end{equation}
-Because complex conjugation on states coincides with transposition ($\rho^* = \rho^{\mathsf{T}}$ for Hermitian $\rho$), physical universal channel conjugation is impossible even for state preparation channels ($d_A = 1$, $d_B \ge 2$). Nevertheless, any linear channel transformation admits \emph{virtual simulation} via quasi-probability decomposition~\cite{Zhu2026}: one expresses the target transformation as an affine combination $\calC = \gamma_+ \calC_+ - \gamma_- \calC_-$ of two physical $n$-slot supermaps $\calC_\pm$ (with $\gamma_\pm \ge 0$ and $\gamma_+ - \gamma_- = 1$) and estimates expectation values $\Tr[O\,\calN^*(\rho)]$ by sampling $\calC_+$ and $\calC_-$ with probabilities $\gamma_\pm / (\gamma_+ + \gamma_-)$. The multiplicative Monte Carlo sampling cost scales as the squared $1$-norm $\gamma^2$, where the \emph{sampling overhead} $\gamma = \gamma_+ + \gamma_-$ is the fundamental figure of merit.
+Because complex conjugation on states coincides with transposition ($\rho^* = \rho^{\mathsf{T}}$ for Hermitian $\rho$), physical universal channel conjugation is impossible even for state preparation channels ($d_A = 1$, $d_B \ge 2$). Nevertheless, any Hermiticity-preserving, trace-preserving linear supermap admits \emph{virtual simulation} via quasi-probability decomposition~\cite{Zhu2026}: one expresses the target transformation as an affine combination $\calC = \gamma_+ \calC_+ - \gamma_- \calC_-$ of two physical $n$-slot supermaps $\calC_\pm$ (with $\gamma_\pm \ge 0$ and $\gamma_+ - \gamma_- = 1$) and estimates expectation values $\Tr[O\,\calN^*(\rho)]$ by sampling $\calC_+$ and $\calC_-$ with probabilities $\gamma_\pm / (\gamma_+ + \gamma_-)$. Throughout this work, $\gamma = \gamma_+ + \gamma_-$ denotes the signed sampling overhead (1-norm); the resulting Monte Carlo sample complexity scales as $\gamma^2$, and the total oracle-query consumption across samples scales as $n\gamma^2$.
 
-For $n = 1$ query, Zhu, Tang, Zhen, Li, Bai, and Wang~\cite{Zhu2026} determined the exact single-slot virtual channel conjugation overhead for all finite dimensions:
+For $n = 1$ query, Zhu, Tang, Zhen, Li, Bai, and Wang~\cite{Zhu2026} (Theorem~4) determined the exact single-slot virtual channel conjugation overhead for all finite dimensions:
 \begin{equation}
 \label{eq:g1}
-g_1(d_A, d_B) = d_A(d_B - 1) + 1 \qquad (d_A \ge 1,\; d_B \ge 2).
+g_1(d_A, d_B) = d_A(d_B - 1) + 1 \qquad (d_A \ge 1,\; d_B \ge 2),
 \end{equation}
-In~\cite{Zhu2026} (and in the Quantum Information and Quantum Computing Open Problems registry, QIQCOP \texttt{op\_06e9f0c7b3b62f3b}), they posed the multi-slot open problem: determine the optimal $n$-slot virtual channel conjugation overhead $g_n^{\calX}(d_A,d_B)$ across parallel ($\calX = \mathrm{par}$), sequential ($\calX = \mathrm{seq}$), and indefinite-causal-order ($\calX = \mathrm{ICO}$) supermap architectures; determine whether $n \ge 2$ queries strictly beat $g_1(d_A,d_B)$; determine whether sequential or ICO strategies outperform parallel strategies; and determine the asymptotic limit $\lim_{n\to\infty} g_n^{\calX}(d_A,d_B)$.
+and identified multi-slot extensions as future work. In the Quantum Information and Quantum Computing Open Problems registry (QIQCOP \texttt{op\_06e9f0c7b3b62f3b}), this question was formulated as determining the optimal multi-slot virtual channel conjugation overhead $g_n(d_A,d_B)$, whether $n \ge 2$ queries strictly beat $g_1(d_A,d_B)$, and whether $\inf_n g_n(d_A,d_B) = 1$; we additionally investigate the role of causal order across parallel ($\Par_n$), sequential ($\Seq_n$), and deterministic indefinite-causal-order ($\ICO_n$) supermap architectures.
 
-Shortly thereafter, Brzi\'c, Grinko, Studzi\'nski, and Quintino~\cite{Brzic2026} studied the state-preparation special case $d_A = 1$ (virtual state transposition $\rho^{\otimes n} \mapsto \rho^{\mathsf{T}}$), showing that $g_n(1,d) \to 1$ as $n \to \infty$ via a physical universal transpose construction valid for $n \ge d-1$ that yields an upper bound of order $1 + O(d^2/n)$ with leading asymptotic constant $8(d-1)^2$. In independent concurrent research notes circulated later in 2026, Zhang~\cite{Zhang2026} studied fixed-order quantum combs ($\Par_n \subseteq \Seq_n$, without indefinite causal order), obtaining a direct parallel swap-comb $O(1/n)$ asymptotic bound for fixed dimensions, the state-preparation partition formula, fixed-order two-slot equality $g_2^{\mathrm{seq}} = g_2^{\mathrm{par}}$, the qubit-output optimum $g_2(d_A,2) = d_A + \frac{2}{3}$, and certified strict adaptive advantages for $n \in \{3, 4\}$ qubit-channel queries, while He~\cite{He2026} computed the exact algebraic two-query optimum $g_2(2,3) \approx 4.0322513788018$ for the single qubit-to-qutrit case $(d_A, d_B) = (2,3)$.
+Several 2026 works have advanced pieces of this problem:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item Brzi\'c, Grinko, Studzi\'nski, and Quintino~\cite{Brzic2026} (Theorem~3 and Appendix~D) characterized the exact physical white-noise visibility interval for $n$-copy universal state transposition ($d_A = 1$), including the low-copy regime $n < d - 1$; combining the optimal white-noise endpoints yields the signed overhead upper bound $g_n(1,d) \le 1 + \frac{2(d-1)^2}{n + d - 1}$, whose leading asymptotic constant is $2(d-1)^2$ (also recorded in QIQCOP \texttt{op\_06e9f0c7b3b62f3b}).
+\item Jing, Guo, Yao, and Wang~\cite{Jing2026} (Theorem~2) introduced a closely related port-based teleportation (PBT) depolarization-correction technique for exact virtual channel programming with vanishing excess overhead.
+\item In unrefereed concurrent agentic-research notes circulated in late 2026 (human peer review pending), Zhang~\cite{Zhang2026a} (14 September 2026) studied fixed-order quantum combs ($\Par_n \subseteq \Seq_n$, without indefinite causal order), obtaining a direct parallel swap-comb $O(1/n)$ asymptotic bound at fixed dimensions, the state-preparation minimax partition formula, both small-output laws $g_n(1,2)$ and $g_n(1,3)$, the rectangular-sector lower asymptotic constant $2\lfloor d^2/4\rfloor$ with a strict mixed-state example, fixed-order two-slot equality $g_2^{\mathrm{seq}} = g_2^{\mathrm{par}}$, the qubit-output optimum $g_2(d_A,2) = d_A + \frac{2}{3}$, and certified strict adaptive advantages for $n \in \{3, 4\}$ qubit-channel queries. In a subsequent unrefereed working draft, Zhang~\cite{Zhang2026b} (December 2026) derived the same universal two-query parallel upper bound and strict saving formula (Appendix~A, Eq.~(15)) together with exact algebraic finite-query algorithms for ordered combs.
+\end{itemize}
 
-In this paper, we present a unified, self-contained, and machine-verified treatment of multi-slot virtual channel conjugation across all dimensions $d_A \ge 1, d_B \ge 2$ and all causal architectures $\Par_n \subseteq \Seq_n \subseteq \ICO_n$, establishing four main results that extend and sharpen the literature: (i)~extension of two-slot architectural collapse from fixed-order combs to arbitrary deterministic indefinite-causal-order supermaps ($\ICO_2 = \Seq_2 = \Par_2$); (ii)~explicit universal rank-1 closed-form primal and ICO dual witnesses valid for all $(d_A, d_B)$ simultaneously, proving universal strict improvement $g_2(d_A,d_B) < g_1(d_A,d_B)$, a dimension-uniform gap $\Delta_2(d_B) < 1/3$ independent of $d_A$, and the exact large-$d_A$ slope $\frac{2(d_B^2-1)}{3 d_B}$ (recovering $g_2(d_A,2) = d_A + \frac{2}{3}$ under ICO as the zero-gap specialization); (iii)~an elementary rational-function residue proof of the sharp universal bound $g_n(1,d) \le 1 + \frac{2\lfloor d^2/4\rfloor}{n}$, the exact mixed-state asymptotic constant $\lim_{n\to\infty} n(g_n(1,d)-1) = 2\lfloor d^2/4\rfloor$ (sharpening~\cite{Brzic2026} by $>4\times$), and the complete all-$n$ classification of strict mixed-state phase-transition thresholds $n_{\mathrm{crit}}(d)$; and (iv)~an explicit operational parallel circuit protocol combining all-$k$ Jucys-Murphy transposition with standard $N$-port teleportation achieving $g_n^{\mathrm{par}}(d_A,d_B) \le 1 + O(d_A^2 d_B/\sqrt{n})$, paired with the universal ICO lower bound $g_n^{\mathrm{ICO}}(d_A,d_B) \ge g_n(1,d_B) \ge 1 + \frac{2(d_B-1)}{n+1}$.
+Against this backdrop, our paper provides a self-contained, unified partial resolution of QIQCOP \texttt{op\_06e9f0c7b3b62f3b} across all finite dimensions $d_A \ge 1, d_B \ge 2$ and all causal architectures $\Par_n \subseteq \Seq_n \subseteq \ICO_n$, contributing six genuinely new results: (i)~extension of two-slot architectural collapse from fixed-order combs to arbitrary deterministic indefinite-causal-order supermaps ($g_2^{\mathrm{ICO}} = g_2^{\mathrm{seq}} = g_2^{\mathrm{par}}$, proved via an explicit $4 \times 4$ determinant on the $G_2$-invariant commutant and also by a short bilinear perturbation argument); (ii)~an explicit universal closed-form ICO-compatible rational dual witness valid for all $(d_A,d_B)$ simultaneously, which pairs with the universal rank-1 parallel primal comb to yield a pointwise additive sandwich of width $\Delta_2(d_B) < 1/3$ ($\sup_{d_B}\Delta_2(d_B) = 1/3$), the exact large-$d_A$ two-slot slope $\frac{2(d_B^2-1)}{3 d_B}$, and the exact ICO qubit-output law $g_2^{\mathrm{ICO}}(d_A,2) = d_A + \frac{2}{3}$; (iii)~an exact operator-level kernel lemma (Lemma~\ref{lem:kernel-exact}) ensuring weak duality at all small-dimension syzygy regimes ($d_A \in \{1,2\}$ or $d_B = 2$); (iv)~an elementary Cauchy-residue upper bound $S_d(\mu) \le m(d-m) \le \lfloor d^2/4\rfloor$ supplying the missing upper half of the sharp state-transposition asymptotic law $\lim_{n\to\infty} n(g_n(1,d)-1) = 2\lfloor d^2/4\rfloor$ (improving Brzi\'c et al.'s $2(d-1)^2$ constant by the exact ratio $(d-1)^2/\lfloor d^2/4\rfloor \to 4$); (v)~the complete all-$n$ classification of the first strict mixed-state phase-transition thresholds $n_{\mathrm{crit}}(d)$ for every $d \ge 4$ (including the exact adjacent mixed-pure ties at $(4,8)$ and $(6,4)$ and an analytic persistence proof for all intermediate $n \ge n_{\mathrm{crit}}(d)$); and (vi)~an explicit operational parallel circuit protocol combining Jucys-Murphy transposition with standard $N$-port PBT achieving $1 + O(d_A^2 d_B/\sqrt{n}) \to 1$, paired with the universal all-$n$ ICO lower bound $g_n^{\mathrm{ICO}}(d_A,d_B) \ge g_n(1,d_B) \ge 1 + \frac{2(d_B-1)}{n+1}$. Exact general finite-query optima for $n \ge 3$ (and general $(d_A \ge 2, d_B \ge 3)$ at $n = 2$) remain open.
 
 \subsection{Statement of Main Theorems}
 
@@ -138,7 +143,7 @@ At $n = 2$, the following hold for all $d_A \ge 1$ and $d_B \ge 2$:
 \label{eq:thm2-collapse}
 g_2^{\mathrm{ICO}}(d_A, d_B) = g_2^{\mathrm{seq}}(d_A, d_B) = g_2^{\mathrm{par}}(d_A, d_B) =: g_2(d_A, d_B).
 \end{equation}
-In fact, within the $18$-dimensional real symmetric subspace of the $20$-dimensional $U(d_A) \times U(d_B) \times S_2$-invariant commutant $\calA_{d_A,d_B}$, the fixed-point cones of deterministic ICO, sequential, and parallel $2$-slot supermaps coincide identically.
+In fact, within the $G_2$-invariant real symmetric subspace $\calA_{d_A,d_B}^{\mathrm{sym}}$ (the represented quotient of the $18$-dimensional abstract real symmetric subspace of the $20$-dimensional complex commutant), the fixed-point cones of deterministic ICO, sequential, and parallel $2$-slot supermaps coincide identically (without asserting equality of the unrestricted non-twirled physical architecture classes).
 \item \textbf{Universal Two-Sided Rational Sandwich and Strict Improvement Over $g_1$:}
 \begin{equation}
 \label{eq:thm2-sandwich}
@@ -149,7 +154,7 @@ Consequently, $g_2(d_A, d_B)$ strictly beats $g_1(d_A, d_B)$ for every $(d_A, d_
 \label{eq:thm2-gap}
 \Delta_2(d_B) := \frac{d_B + 2}{3 d_B} - \frac{3 d_B}{2 d_B^2 + 1} = \frac{(d_B - 2)(d_B - 1)(2 d_B + 1)}{3 d_B(2 d_B^2 + 1)} \in \Bigl[0, \frac{1}{3}\Bigr)
 \end{equation}
-is independent of $d_A$ and uniformly bounded strictly below $1/3$, and the large-$d_A$ asymptotic slope is determined exactly:
+is independent of $d_A$, strictly below $1/3$ pointwise for every finite $d_B \ge 2$, and satisfies $\sup_{d_B \ge 2} \Delta_2(d_B) = 1/3$, while the large-$d_A$ asymptotic slope is determined exactly:
 \begin{equation}
 \lim_{d_A \to \infty} \frac{g_2(d_A, d_B)}{d_A} = \frac{2(d_B^2 - 1)}{3 d_B}.
 \end{equation}
@@ -215,21 +220,21 @@ g_n^{\mathrm{par}}(d_A, d_B) \;\ge\; g_n^{\mathrm{seq}}(d_A, d_B) \;\ge\; g_n^{\
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{8.0cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{7.8cm}@{}}
 \toprule
-\textbf{Regime / Question} & \textbf{Prior / Concurrent 2026 Work} & \textbf{This Work (Proved + Machine-Verified)} \\
+\textbf{Regime / Question} & \textbf{Prior / Concurrent 2026 Work} & \textbf{This Work (New / Extended Contributions)} \\
 \midrule
-$n = 1$, all $(d_A, d_B)$ & $g_1 = d_A(d_B-1)+1$~\cite{Zhu2026} & Recovered as baseline \\
-$n = 2$, $\ICO$ vs $\Seq$ vs $\Par$ & Fixed-order $g_2^{\mathrm{seq}}=g_2^{\mathrm{par}}$~\cite{Zhang2026}; ICO open & Exact collapse $g_2^{\mathrm{ICO}} = g_2^{\mathrm{seq}} = g_2^{\mathrm{par}}$ via $4\times 4$ det (Thm~\ref{thm:two-slot}(a)) \\
-$n = 2$, general $(d_A, d_B)$ & $d_B=2$ exact~\cite{Zhang2026}; $(2,3)$ single point~\cite{He2026} & Universal rank-1 primal-dual sandwich of gap $< 1/3$; exact slope $\frac{2(d_B^2-1)}{3d_B}$; universal $g_2 < g_1$ (Thm~\ref{thm:two-slot}(b,c)) \\
-$d_A = 1$, all $(n, d)$ & $O(d^2/n)$ ($n \ge d-1$)~\cite{Brzic2026}; partition formula~\cite{Zhang2026} & Sharp residue bound $1+\frac{2\lfloor d^2/4\rfloor}{n}$; exact $\lim n(g_n-1)=2\lfloor d^2/4\rfloor$ ($>4\times$ tighter); all-$n$ thresholds $n_{\mathrm{crit}}(d)$ (Thm~\ref{thm:state}) \\
-$d_A \ge 2$, $n \to \infty$ & Direct swap-comb $O(1/n)$ at fixed dims~\cite{Zhang2026} & Explicit operational PBT+JM parallel circuit $1+O(d_A^2 d_B/\sqrt{n}) \to 1$ for all $d_A,d_B$ (Thm~\ref{thm:asymptotic}) \\
-All $n, d_A, d_B$, all arch. & Fixed-order lower bounds~\cite{Zhang2026}; ICO open & Universal ICO lower bound $g_n^{\mathrm{ICO}}(d_A,d_B) \ge g_n(1,d_B) \ge 1+\frac{2(d_B-1)}{n+1}$ (Thm~\ref{thm:universal-lb}) \\
+$n = 1$, all $(d_A, d_B)$ & $g_1 = d_A(d_B-1)+1$~\cite{Zhu2026} (Thm~4) & Recovered as baseline \\
+$n = 2$, $\ICO$ vs $\Seq$ vs $\Par$ & Fixed-order $g_2^{\mathrm{seq}}=g_2^{\mathrm{par}}$~\cite{Zhang2026a}; ICO open & Deterministic ICO collapse $g_2^{\mathrm{ICO}} = g_2^{\mathrm{seq}} = g_2^{\mathrm{par}}$ ($4\times 4$ det + bilinear proof, Thm~\ref{thm:two-slot}(a)) \\
+$n = 2$, general $(d_A, d_B)$ & $d_B=2$ exact~\cite{Zhang2026a}; universal primal UB~\cite{Zhang2026b} (App.~A) & New universal ICO dual witness; pointwise gap $<1/3$ ($\sup=1/3$); exact slope $\frac{2(d_B^2-1)}{3d_B}$; ICO $d_B=2$ exactness (Thm~\ref{thm:two-slot}(b,c)) \\
+$d_A = 1$, all $(n, d)$ & $1+\frac{2(d-1)^2}{n+d-1}$~\cite{Brzic2026}; partition formula, $d=2,3$, lower const.~\cite{Zhang2026a} & Cauchy-residue upper bound $1+\frac{2\lfloor d^2/4\rfloor}{n}$; exact $\lim n(g_n-1)=2\lfloor d^2/4\rfloor$; all-$n$ classification of $n_{\mathrm{crit}}(d)$ + ties (Thm~\ref{thm:state}) \\
+$d_A \ge 2$, $n \to \infty$ & Direct swap-comb $O(1/n)$ at fixed dims~\cite{Zhang2026a}; PBT programming~\cite{Jing2026} & Operational JM+PBT parallel circuit $1+O(d_A^2 d_B/\sqrt{n}) \to 1$ for all $d_A,d_B$ (Thm~\ref{thm:asymptotic}) \\
+All $n, d_A, d_B$, all arch. & Fixed-order lower bounds~\cite{Zhang2026a}; ICO open & Universal ICO lower bound $g_n^{\mathrm{ICO}}(d_A,d_B) \ge g_n(1,d_B) \ge 1+\frac{2(d_B-1)}{n+1}$ (Thm~\ref{thm:universal-lb}) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:summary} summarizes how Theorems~\ref{thm:asymptotic} through~\ref{thm:universal-lb} answer every component of the open problem.
+Table~\ref{tab:summary} delineates prior/concurrent results from the new contributions proved in Theorems~\ref{thm:asymptotic} through~\ref{thm:universal-lb}.
 
 \paragraph{Organization.}
 Section~\ref{sec:prelim} fixes Choi conventions, supermap causality conditions, and $U(d_A) \times U(d_B) \times S_n$ twirling invariance. Section~\ref{sec:two-slot} proves Theorem~\ref{thm:two-slot} completely via the $18$-dimensional Wedderburn algebra, the $4 \times 4$ collapse determinant, and closed-form rank-1 primal and ICO dual witnesses. Section~\ref{sec:asymptotic} proves Theorem~\ref{thm:asymptotic} via three self-contained lemmas (Jucys-Murphy physical transposition, Cauchy-Schwarz PBT fidelity, and exact PBT channel linearity). Section~\ref{sec:state} proves Theorems~\ref{thm:state} and~\ref{thm:universal-lb}, including the rational-function residue bound and mixed-state phase-transition analysis. Section~\ref{sec:verification} documents our three-layer machine verification stack (exact-rational JSON certificates, independent matrix-level \texttt{pytest}, and pure-\texttt{Init} Lean 4.36.0) and highlights natural follow-up directions.
@@ -338,7 +343,7 @@ E_{10} &= \frac{1}{2\sqrt{3}}\bigl(s_{01} - s_{02} - c_+ + c_-\bigr)
 \item \textbf{Even $2 \times 2$ real symmetric block $E$:} spanned by $(M_0,M_0)$, $(M_1,M_1)$, and $E_{\mathrm{off}} := E_{01}^A \otimes E_{01}^B + E_{10}^A \otimes E_{10}^B$;
 \item \textbf{Odd $2 \times 2$ real symmetric block $O$:} spanned by $(M_0,M_1)$, $(M_1,M_0)$, and $O_{\mathrm{off}} := E_{01}^A \otimes E_{10}^B + E_{10}^A \otimes E_{01}^B$.
 \end{itemize}
-Let $\rho_{d_A, d_B} : \R^{18} \to \calA_{d_A, d_B}^{\mathrm{sym}} \subset \calL(\calH_A^{\otimes 3} \otimes \calH_B^{\otimes 3})$ denote the concrete representation map sending coordinates $c \in \R^{18}$ to $\sum_{k=0}^{17} c_k \rho_{d_A, d_B}(B_k)$. For $d_A, d_B \ge 3$, $\rho_{d_A, d_B}$ is injective ($\ker \rho_{d_A, d_B} = \{0\}$); at $d_A = 2$, $P_{A_0}^A = 0$ so $\ker \rho_{2, d_B}$ is spanned by the four $A_0$-row blocks; at $d_A = 1$, $M^A = P_{A_0}^A = 0$ so $\ker \rho_{1, d_B}$ is spanned by all $14$ non-$T_0$-row blocks; at $d_B = 2$, $P_{A_0}^B = 0$ so $\ker \rho_{d_A, 2}$ is spanned by the four $A_0$-column blocks. An operator $C = \rho_{d_A, d_B}(c)$ is positive semidefinite if and only if every \emph{active} scalar coordinate is nonnegative and every \emph{active} $2 \times 2$ real symmetric block in
+Let $\rho_{d_A, d_B} : \R^{18} \to \calA_{d_A, d_B}^{\mathrm{sym}} \subset \calL(\calH_A^{\otimes 3} \otimes \calH_B^{\otimes 3})$ denote the concrete representation map sending abstract coordinates $c \in \R^{18}$ to $\sum_{k=0}^{17} c_k \rho_{d_A, d_B}(B_k)$. For $d_A, d_B \ge 3$, $\rho_{d_A, d_B}$ is injective ($\ker \rho_{d_A, d_B} = \{0\}$). At exceptional small dimensions, $\ker \rho_{d_A, d_B}$ is spanned by the \emph{union} of all inactive rows (on $A$: the four $A_0$-row blocks at $d_A = 2$, or all $14$ non-$T_0$-row blocks at $d_A = 1$) and inactive columns (on $B$: the four $A_0$-column blocks at $d_B = 2$). In particular, $\dim \ker \rho_{2, d_B} = 4$ ($d_B \ge 3$), $\dim \ker \rho_{d_A, 2} = 4$ ($d_A \ge 3$), $\dim \ker \rho_{1, d_B} = 14$ ($d_B \ge 3$), while simultaneously exceptional pairs have $\dim \ker \rho_{2, 2} = 7$ (leaving $11$ active coordinates) and $\dim \ker \rho_{1, 2} = 15$ (leaving $3$ active coordinates). An operator $C = \rho_{d_A, d_B}(c)$ is positive semidefinite if and only if every \emph{active} scalar coordinate is nonnegative and every \emph{active} $2 \times 2$ real symmetric block in
 \begin{equation}
 \label{eq:2x2-psd}
 \begin{pmatrix} c_{(M_0,M_0)} & c_{E_{\mathrm{off}}} \\ c_{E_{\mathrm{off}}} & c_{(M_1,M_1)} \end{pmatrix} \succeq 0, \qquad
@@ -359,11 +364,18 @@ For every $d_A \ge 1$ and $d_B \ge 2$, the kernel of the concrete degree-$2$ cha
 \end{lemma}
 
 \begin{proof}
-The inclusion $\ker(M_{\mathrm{act}}) + \ker(\rho_{d_A, d_B}) \subseteq \ker(\Psi_{d_A, d_B})$ is immediate because $\Psi_{d_A,d_B}(c)$ factors both through $\rho_{d_A,d_B}(c)$ and through $M_{\mathrm{act}} c$. For the reverse inclusion, define on each slot $r \in \{1, 2\}$ the orthogonal linear projection onto the span of CPTP Choi operators $\operatorname{span}_{\C}(\CPTP(A_r \to B_r)) = \{Y \in \calL(A_r B_r) : \Tr_{B_r}(Y) \propto I_{A_r}\}$ by
+The inclusion $\ker(M_{\mathrm{act}}) + \ker(\rho_{d_A, d_B}) \subseteq \ker(\Psi_{d_A, d_B})$ is immediate because $\Psi_{d_A,d_B}(c)$ factors both through $\rho_{d_A,d_B}(c)$ and through $M_{\mathrm{act}} c$. For the reverse inclusion, define on each slot $r \in \{1, 2\}$ the orthogonal linear projection onto $\operatorname{span}_{\C}(\CPTP(A_r \to B_r)) = \{Y \in \calL(A_r B_r) : \Tr_{B_r}(Y) \propto I_{A_r}\}$ by
 \[
 \Pi_{\mathrm{TP}, r}(Y) := Y - \left(\Tr_{B_r}(Y) - \frac{\Tr_{A_r B_r}(Y)}{d_A} I_{A_r}\right) \otimes \frac{I_{B_r}}{d_B},
 \]
-and set $\mathcal{P}_{\mathrm{ch}} := \id_{A_0 B_0} \otimes \Pi_{\mathrm{TP}, 1} \otimes \Pi_{\mathrm{TP}, 2}$ on $\calL(\calH_A^{\otimes 3} \otimes \calH_B^{\otimes 3})$. Because $\{J \succ 0 : \Tr_B(J) = I_A\}$ is open inside the affine hyperplane $\{J \in \mathrm{Herm}(AB) : \Tr_B(J) = I_A\}$ (whose complex linear span is $\operatorname{im}(\Pi_{\mathrm{TP}})$), polarization of the quadratic map $J \mapsto \Tr_{12}[X (I_0 \otimes (J^{\mathsf{T}})^{\otimes 2})]$ shows that an $S_2$-symmetric operator $X \in \calA_{d_A,d_B}^{\mathrm{sym}}$ satisfies $\Psi_{d_A, d_B}(X) = 0$ if and only if $\mathcal{P}_{\mathrm{ch}}(X) = 0$. Now $\Pi_{\mathrm{TP}, r}$ acts purely by partial traces $\Tr_{B_r}, \Tr_{A_r B_r}$ and tensoring with $I_{A_r}, I_{B_r}$, so $\mathcal{P}_{\mathrm{ch}}$ lifts to an exact $G_2$-equivariant linear idempotent $\widehat{\mathcal{P}}_{\mathrm{ch}} : \R^{18} \to \R^{18}$ on the abstract space satisfying $\rho_{d_A, d_B} \circ \widehat{\mathcal{P}}_{\mathrm{ch}} = \mathcal{P}_{\mathrm{ch}} \circ \rho_{d_A, d_B}$ and $\ker(\widehat{\mathcal{P}}_{\mathrm{ch}}) = \ker(M_{\mathrm{act}})$ (as both project each permutation pair onto the identical $B$-loop-eliminated diagram contraction). Hence for any $c \in \ker(\Psi_{d_A, d_B})$,
+and set $\mathcal{P}_{\mathrm{ch}} := \id_{A_0 B_0} \otimes \Pi_{\mathrm{TP}, 1} \otimes \Pi_{\mathrm{TP}, 2}$ on $\calL(\calH_A^{\otimes 3} \otimes \calH_B^{\otimes 3})$. Because $\{J \succ 0 : \Tr_B(J) = I_A\}$ is open inside the affine hyperplane $\{J \in \mathrm{Herm}(AB) : \Tr_B(J) = I_A\}$ (whose complex linear span is $\operatorname{im}(\Pi_{\mathrm{TP}})$), polarization of the quadratic map $J \mapsto \Tr_{12}[X (I_0 \otimes (J^{\mathsf{T}})^{\otimes 2})]$ shows that an $S_2$-symmetric operator $X \in \calA_{d_A,d_B}^{\mathrm{sym}}$ satisfies $\Psi_{d_A, d_B}(X) = 0$ if and only if $\mathcal{P}_{\mathrm{ch}}(X) = 0$.
+
+Now lift $\mathcal{P}_{\mathrm{ch}}$ explicitly to the abstract $36$-dimensional permutation algebra $\C[S_3]_A \otimes \C[S_3]_B$: for each slot $r \in \{1, 2\}$, let $D_{A,r}$ and $D_{B,r}$ denote the abstract normalized partial-trace-and-replacement operators on $\C[S_3]_A$ and $\C[S_3]_B$ (splicing out register $r$ when it is moved, or multiplying by $d$ when fixed, then dividing by $d$ and fixing register $r$). Then $\widehat{\Pi}_{\mathrm{TP}, r} := I - (I - D_{A,r}) D_{B,r}$ and $\widehat{\mathcal{P}}_{\mathrm{ch}} := \widehat{\Pi}_{\mathrm{TP}, 1} \widehat{\Pi}_{\mathrm{TP}, 2}$ (with $\widehat{\Pi}_{\mathrm{TP}, 1}$ and $\widehat{\Pi}_{\mathrm{TP}, 2}$ commuting) satisfy $\rho_{d_A, d_B} \circ \widehat{\mathcal{P}}_{\mathrm{ch}} = \mathcal{P}_{\mathrm{ch}} \circ \rho_{d_A, d_B}$. Next define the canonical $B$-loop reduction map $R_r$ on permutation pairs $(p, q) \in S_3 \times S_3$ by applying $D_{A,r}$ whenever $q(r) = r$ and leaving $(p, q)$ unchanged otherwise, and set $R := R_1 R_2 = R_2 R_1$. On each slot $r$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item If $q(r) \neq r$, then $D_{B,r}(p, q)$ fixes $r$ on $B$, so $R_r (I - D_{A,r}) D_{B,r}(p, q) = D_{A,r}(I - D_{A,r}) D_{B,r}(p, q) = 0$ (since $D_{A,r}^2 = D_{A,r}$), giving $R_r \widehat{\Pi}_{\mathrm{TP}, r}(p, q) = R_r(p, q)$; simultaneously $R_r(p, q) = (p, q)$ gives $\widehat{\Pi}_{\mathrm{TP}, r} R_r(p, q) = \widehat{\Pi}_{\mathrm{TP}, r}(p, q)$.
+\item If $q(r) = r$, then $D_{B,r}(p, q) = (p, q)$, so $\widehat{\Pi}_{\mathrm{TP}, r}(p, q) = D_{A,r}(p, q) = R_r(p, q)$, whence $R_r \widehat{\Pi}_{\mathrm{TP}, r} = R_r^2 = R_r$ and $\widehat{\Pi}_{\mathrm{TP}, r} R_r = \widehat{\Pi}_{\mathrm{TP}, r}^2 = \widehat{\Pi}_{\mathrm{TP}, r}$.
+\end{itemize}
+Because slot-$1$ and slot-$2$ operators commute, $R \widehat{\mathcal{P}}_{\mathrm{ch}} = R$ and $\widehat{\mathcal{P}}_{\mathrm{ch}} R = \widehat{\mathcal{P}}_{\mathrm{ch}}$ hold identically in $\Q[d_A, d_B]$ on all $36$ basis pairs (certified symbolically in \texttt{C01}), which forces $\ker(\widehat{\mathcal{P}}_{\mathrm{ch}}) = \ker(R)$ identically. On the $S_2$-symmetric subspace $\calA_{\mathrm{abs}}^{\mathrm{sym}}$, the $13$-row matrix $M_{\mathrm{act}}$ records precisely the $S_2$-orbit coefficients of $R$ up to positive powers of $d_A$ and nonzero orbit sizes, so $\ker(\widehat{\mathcal{P}}_{\mathrm{ch}}) = \ker(R) = \ker(M_{\mathrm{act}})$. Hence for any $c \in \ker(\Psi_{d_A, d_B})$,
 \[
 \rho_{d_A, d_B}\bigl(\widehat{\mathcal{P}}_{\mathrm{ch}}(c)\bigr) = \mathcal{P}_{\mathrm{ch}}\bigl(\rho_{d_A, d_B}(c)\bigr) = 0 \implies \widehat{\mathcal{P}}_{\mathrm{ch}}(c) \in \ker(\rho_{d_A, d_B}),
 \]
@@ -446,12 +458,16 @@ Therefore $x_1 = x_2 = x_3 = x_4 = 0$, i.e., $M_S = 0$ for every $d_A \ge 3$.
 
 At $d_A = 2$, $I - P_2 = 0$, so $Q_b = \SWAP$ gives $\bra{0}F(Q_b)\ket{0} = 2 x_1 + 4 x_2 + 2 x_3 + 4 x_4 = 0$. Together with the two equations from $Q_a$ ($2 x_1 + x_2 + x_3 = 0$ and $2 x_3 + 2 x_4 = 0$), the system has rank $3$ (verified in certificate \texttt{C04} with augmented determinant $-72$) and its unique $1$-dimensional kernel is spanned by $(x_1, x_2, x_3, x_4) = (1, -1, -1, 1)$, corresponding to $e - s_{12} - s_{01} - s_{02} + c_+ + c_- = 6 P_{A_0}^A$. Because $\bigwedge^3 \C^2 = \{0\}$, the antisymmetrizer $P_{A_0}^A$ vanishes identically as an operator on $(\C^2)^{\otimes 3}$. Hence $M_S = 0$ as an operator on $(\C^2)^{\otimes 3}$ as well.
 
-Therefore, for every $d_A \ge 1$ and $d_B \ge 2$, every $G_2$-invariant ICO operator $C \in \ICO_2(\gamma) \cap \calA_{d_A,d_B}$ satisfies $M_S = 0$ and $\Tr_{A_1 A_2}(M_I) = \gamma I_{A_0}$, which is literally the defining condition of $\Par_2(\gamma)$. Combined with Lemma~\ref{lem:twirling} and $\Par_2 \subseteq \Seq_2 \subseteq \ICO_2$, this proves Theorem~\ref{thm:two-slot}(a). \qed
+Therefore, for every $d_A \ge 1$ and $d_B \ge 2$, every $G_2$-invariant ICO operator $C \in \ICO_2(\gamma) \cap \calA_{d_A,d_B}^{\mathrm{sym}}$ satisfies $M_S = 0$ and $\Tr_{A_1 A_2}(M_I) = \gamma I_{A_0}$, which is literally the defining condition of $\Par_2(\gamma)$. Combined with Lemma~\ref{lem:twirling} and $\Par_2 \subseteq \Seq_2 \subseteq \ICO_2$, this proves Theorem~\ref{thm:two-slot}(a). \qed
+
+\begin{remark}[Alternative Bilinear Perturbation Proof of $M_S = 0$]
+A complementary coordinate-free proof of $M_S = 0$ avoids $S_3$ expansion altogether: for any Hermitian operators $X, Y \in \mathrm{Herm}(\calH_A)$ and any nonzero traceless Hermitian $H \in \mathrm{Herm}(\calH_B)$ ($\Tr H = 0$, $\Tr(H^2) > 0$), the perturbed Choi operators $J_1^{\mathsf{T}}(t) = I_A \otimes \frac{I_B}{d_B} + t X \otimes H$ and $J_2^{\mathsf{T}}(s) = I_A \otimes \frac{I_B}{d_B} + s Y \otimes H$ lie in $\CPTP(A \to B)$ for all sufficiently small $t, s \in \R$. Extracting the $ts$-coefficient of~\eqref{eq:ico-functional} yields $\Tr(H^2)\, F(X \otimes Y) = 0$, hence $F(X \otimes Y) = 0$ for all product operators $X \otimes Y \in \calL(\calH_{A_1} \otimes \calH_{A_2})$, which forces $M_S = 0$ directly. The explicit $4 \times 4$ determinant proof above additionally provides a finite certificate (\texttt{C04}) using only three explicit channel pairs.
+\end{remark}
 
 \subsection{Explicit Universal Primal Two-Slot Comb (Upper Bound)}
 \label{sec:primal}
 
-To prove the upper bound in Theorem~\ref{thm:two-slot}(b), we construct an explicit closed-form pair $(C_+, C_-)$ inside $\calA_{d_A, d_B}$ for every $d_A \ge 1$ and $d_B \ge 2$. Let
+To establish the upper bound in Theorem~\ref{thm:two-slot}(b) (an equivalent universal parallel bound also appears in the December 2026 unrefereed working draft~\cite{Zhang2026b}, Appendix~A, Eq.~(15)), we construct an explicit closed-form pair $(C_+, C_-)$ inside $\calA_{d_A, d_B}^{\mathrm{sym}}$ for every $d_A \ge 1$ and $d_B \ge 2$. Let
 \[
 s_T := \frac{1}{(d_A + 1)(d_A + 2)}, \qquad s_M := \frac{1}{d_A + 1}, \qquad x_{\mathrm{pad}} := \frac{3}{(d_A + 1)(d_A + 2)(d_B + 1)}.
 \]
@@ -566,7 +582,7 @@ satisfies $(M_{\mathrm{act}}^{\mathsf{T}} y)|_{\ker(\rho_{d_A, d_B})} = 0$ ident
 
 \begin{table}[t]
 \centering
-\caption{Complete closed-form factored dual slack entries $s_+, s_-$ of the universal ICO dual witness (Proposition~\ref{prop:dual}), with $D_1 = 2 d_B^2 + 1$, $P_3(d_B) = 2d_B^3 + 17 d_B^2 - 8 d_B + 4$, and $P_4(d_B) = 2 d_B^4 - 7 d_B^3 + 27 d_B^2 - 8 d_B + 4$. For each $2 \times 2$ block, the matrix shown is $\bigl(\begin{smallmatrix} s_{00} & s_{\mathrm{off}}/2 \\ s_{\mathrm{off}}/2 & s_{11} \end{smallmatrix}\bigr)$, every one of which is rank-1 positive semidefinite.}
+\caption{Complete closed-form factored dual slack entries $s_+, s_-$ of the universal ICO dual witness (Proposition~\ref{prop:dual}), with $D_1 = 2 d_B^2 + 1$, $P_3(d_B) = 2d_B^3 + 17 d_B^2 - 8 d_B + 4$, and $P_4(d_B) = 2 d_B^4 - 7 d_B^3 + 27 d_B^2 - 8 d_B + 4$. For each $2 \times 2$ block, the matrix shown is $\bigl(\begin{smallmatrix} s_{00} & s_{\mathrm{off}}/2 \\ s_{\mathrm{off}}/2 & s_{11} \end{smallmatrix}\bigr)$, every one of which is positive semidefinite of rank at most $1$ (rank $0$ on the $M$-row when $d_A = 1$).}
 \label{tab:dual}
 \scriptsize
 \renewcommand{\arraystretch}{1.35}
@@ -595,30 +611,30 @@ $(A_0,A_0)$ & $0$ & $\frac{(d_A-2)(d_A-1)(d_B-2) P_4(d_B)}{18 d_B (d_B+2) D_1}$ 
 \end{table}
 
 \begin{proof}
-All $36$ factored dual slack identities of Table~\ref{tab:dual}, the dual objective~\eqref{eq:dual-obj}, and the small-dimension kernel annihilation $(M_{\mathrm{act}}^{\mathsf{T}} y)|_{\ker(\rho_{d_A, d_B})} = 0$ at $d_A = 1$, $d_A = 2$, and $d_B = 2$ are certified identically as bivariate polynomial equations in $\Q[d_A, d_B]$ by the pure-stdlib ring engine \texttt{Poly2} in \texttt{scripts/verify\_zero\_float.py} (certificate \texttt{C03}; note also that the prefactors $(d_A^2-1)$, $(d_A-2)(d_A-1)$, and $(d_B-2)$ automatically annihilate every inactive Wedderburn block in Table~\ref{tab:dual}). Positivity of every entry in Table~\ref{tab:dual} for all integers $d_A \ge 1, d_B \ge 2$ follows by inspection once we check the two non-linear polynomial factors $P_3$ and $P_4$:
+All $36$ factored dual slack identities of Table~\ref{tab:dual}, the dual objective~\eqref{eq:dual-obj}, and the small-dimension kernel annihilation $(M_{\mathrm{act}}^{\mathsf{T}} y)|_{\ker(\rho_{d_A, d_B})} = 0$ at $d_A = 1$, $d_A = 2$, and $d_B = 2$ are certified identically as bivariate polynomial equations in $\Q[d_A, d_B]$ by the pure-stdlib ring engine \texttt{Poly2} in \texttt{scripts/verify\_zero\_float.py} (certificate \texttt{C03}; note also that the prefactors $(d_A^2-1)$, $(d_A-2)(d_A-1)$, and $(d_B-2)$ automatically annihilate every inactive Wedderburn block in Table~\ref{tab:dual}). Nonnegativity of every scalar block and every diagonal entry of the $2 \times 2$ blocks in Table~\ref{tab:dual} for all integers $d_A \ge 1, d_B \ge 2$ follows by inspection once we check the two non-linear polynomial factors $P_3$ and $P_4$:
 \begin{align*}
 P_3(d_B) &= 2 d_B^3 + d_B(17 d_B - 8) + 4 > 0 \qquad (d_B \ge 2), \\
 P_4(d_B) &= 2 d_B^2(d_B - 2)^2 + d_B^3 + d_B(19 d_B - 8) + 4 > 0 \qquad (d_B \ge 2).
 \end{align*}
-Each of the four $2 \times 2$ dual blocks has determinant zero and nonnegative diagonal, hence is rank-1 positive semidefinite (formalized in Lean 4 theorems \texttt{dual\_blockE\_plus\_rank1\_det} through \texttt{dual\_A0\_quartic\_pos}).
+Each of the four $2 \times 2$ dual blocks has determinant zero and nonnegative diagonal entries (note that off-diagonal entries can be negative while the $2\times 2$ matrix remains PSD), hence is positive semidefinite of rank at most $1$ (vanishing identically at $d_A = 1$, and formalized in Lean 4 theorems \texttt{dual\_blockE\_plus\_rank1\_det} through \texttt{dual\_A0\_quartic\_pos}).
 
 Finally, subtracting~\eqref{eq:dual-obj} from~\eqref{eq:primal-ub} cancels the $d_A$-linear term identically and leaves
 \[
 \Delta_2(d_B) = \frac{(d_B + 2)(2 d_B^2 + 1) - 9 d_B^2}{3 d_B(2 d_B^2 + 1)} = \frac{(d_B - 2)(d_B - 1)(2 d_B + 1)}{3 d_B(2 d_B^2 + 1)}.
 \]
-Since $d_B(2 d_B^2 + 1) - (d_B - 2)(d_B - 1)(2 d_B + 1) = 5 d_B^2 - 2 > 0$ for all $d_B \ge 2$ (Lean 4 \texttt{sandwich\_gap\_\allowbreak lt\_one\_third}), we have $0 \le \Delta_2(d_B) < 1/3$ for every $d_B \ge 2$, and $\Delta_2(2) = 0$ gives $g_2^{\mathrm{ICO}}(d_A, 2) = g_2^{\mathrm{par}}(d_A, 2) = d_A + \frac{2}{3}$ identically (exact complementary slackness between Tables~\ref{tab:primal} and~\ref{tab:dual} at $d_B = 2$). This completes the proof of Theorem~\ref{thm:two-slot}.
+Since $d_B(2 d_B^2 + 1) - (d_B - 2)(d_B - 1)(2 d_B + 1) = 5 d_B^2 - 2 > 0$ for all $d_B \ge 2$ (Lean 4 \texttt{sandwich\_gap\_\allowbreak lt\_one\_third}), we have $0 \le \Delta_2(d_B) < 1/3$ pointwise for every finite $d_B \ge 2$ with $\sup_{d_B \ge 2} \Delta_2(d_B) = 1/3$, and $\Delta_2(2) = 0$ gives $g_2^{\mathrm{ICO}}(d_A, 2) = g_2^{\mathrm{par}}(d_A, 2) = d_A + \frac{2}{3}$ identically (exact complementary slackness between Tables~\ref{tab:primal} and~\ref{tab:dual} at $d_B = 2$). This completes the proof of Theorem~\ref{thm:two-slot}.
 \end{proof}
 
 \begin{table}[t]
 \centering
-\caption{Benchmark comparison of $g_1(d_A, d_B)$ against the exact rational sandwich of Theorem~\ref{thm:two-slot}(b,c) and the exact numerical SDP optimum $g_2(d_A, d_B)$ (converged to $10^{-13}$).}
+\caption{Benchmark comparison of $g_1(d_A, d_B)$ against the proved rational sandwich of Theorem~\ref{thm:two-slot}(b,c) and reduced-cone numerical SDP benchmarks (interior-point primal-dual tolerance $10^{-13}$, for illustration alongside the exact proved bounds).}
 \label{tab:g2-bench}
 \footnotesize
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.18}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
-$(d_A, d_B)$ & $g_1(d_A, d_B)$ & Rational Lower Bd. & Exact SDP $g_2$ & Rational Upper Bd. & Gap $\Delta_2(d_B)$ \\
+$(d_A, d_B)$ & $g_1(d_A, d_B)$ & Rational Lower Bd. & Numerical SDP Bench. & Rational Upper Bd. & Gap $\Delta_2(d_B)$ \\
 \midrule
 $(2, 2)$ & $3$ & $8/3 \approx 2.666667$ & $8/3 \approx 2.666667$ & $8/3 \approx 2.666667$ & $0$ \\
 $(3, 2)$ & $4$ & $11/3 \approx 3.666667$ & $11/3 \approx 3.666667$ & $11/3 \approx 3.666667$ & $0$ \\
@@ -629,7 +645,7 @@ $(4, 4)$ & $13$ & $114/11 \approx 10.363636$ & $10.367077$ & $21/2 = 10.500000$ 
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:g2-bench} illustrates how tight the closed-form dual witness is: at $(2,3)$ our exact SDP optimum $4.032251$ matches the high-precision algebraic certification of He~\cite{He2026}, and at $(3,3)$ and $(4,4)$ the analytical lower bound lies within $0.004$ of the exact SDP optimum.
+Table~\ref{tab:g2-bench} illustrates how tight the closed-form dual witness is: at $(2,3)$, $(3,3)$, and $(4,4)$, the proved analytical lower bound lies within $0.004$ of the numerical SDP benchmark.
 
 \section{Asymptotic Collapse to Unity: Proof of Theorem~\texorpdfstring{\ref{thm:asymptotic}}{1.1}}
 \label{sec:asymptotic}
@@ -664,7 +680,7 @@ By classical Jucys-Murphy theory (see, e.g.,~\cite{FultonHarris1991,GoodmanWalla
 \[
 J_{k+1} + (D - 1) I_{D^{\otimes(k+1)}} \succeq 0,
 \]
-proving $C_{\mathrm{phys}}^{(k, D)} \succeq 0$ for every $k \ge 1$ (notice that this removes the $k \ge D - 1$ restriction of~\cite{Brzic2026}).
+proving $C_{\mathrm{phys}}^{(k, D)} \succeq 0$ for every $k \ge 1$ (note that while the exact minimum eigenvalue of $J_{k+1}$ is $-\min(k, D-1)$, so $a_k = \frac{k}{k+D(D-1)}$ is conservative for $k < D-1$ compared to the optimal visibility of~\cite{Brzic2026}, Theorem~3, this single closed-form expression suffices uniformly for all $k \ge 1$ and is asymptotically optimal as $k \to \infty$).
 
 Next, tracing out the output register $0$ gives $\Tr_0(P_{(0,j)}) = I_{D^{\otimes k}}$ for each $j = 1, \dots, k$ and $\Tr_0(I_{D^{\otimes(k+1)}}) = D\, I_{D^{\otimes k}}$, hence
 \[
@@ -690,7 +706,7 @@ E_j := \bar{\rho}^{-1/2} \sigma_j \bar{\rho}^{-1/2} + \frac{1}{N} \Pi_{\ker \bar
 where $\bar{\rho}^{-1/2}$ is the Moore-Penrose pseudoinverse on $\operatorname{supp}(\bar{\rho})$ and $\Pi_{\ker \bar{\rho}}$ projects onto $\ker(\bar{\rho})$, sends the classical outcome $j \in \{1, \dots, N\}$ to Bob, and Bob outputs register $B_j$ while discarding $B_{\setminus j}$. By $U(d_A)$-covariance of $\phi^+$, the resulting quantum channel $\Lambda_{\mathrm{PBT}, N} : \calL(\calH_A) \to \calL(\calH_A)$ is an isotropic depolarizing channel:
 \begin{equation}
 \label{eq:pbt-depol}
-\Lambda_{\mathrm{PBT}, N}(\rho) = p_N\, \rho + (1 - p_N)\, \frac{I_A}{d_A}, \qquad p_N = \frac{d_A^2 F_N - 1}{d_A^2 - 1},
+\Lambda_{\mathrm{PBT}, N}(X) = p_N\, X + (1 - p_N)\Tr(X)\, \frac{I_A}{d_A} \quad \forall X \in \calL(\calH_A), \qquad p_N = \frac{d_A^2 F_N - 1}{d_A^2 - 1},
 \end{equation}
 where $F_N = \bra{\phi^+} (\id \otimes \Lambda_{\mathrm{PBT}, N})(\phi^+) \ket{\phi^+}$ is the entanglement fidelity~\cite{Ishizaka2009}.
 
@@ -713,10 +729,14 @@ where we define Hermitian positive semidefinite operators on $\operatorname{supp
 \[
 X_j := \bar{\rho}^{-1/4} \sigma_j \bar{\rho}^{-1/4}, \qquad Y_j := \bar{\rho}^{1/4} \sigma_j^{1/2} \bar{\rho}^{1/4} \qquad (j = 1, \dots, N).
 \]
-Observe that $\Tr(X_j Y_j) = \Tr(\sigma_j^{3/2})$ and $\Tr(Y_j^2) = \Tr(\bar{\rho} \sigma_j)$. Applying the Hilbert-Schmidt Cauchy-Schwarz inequality to each $j$ and then the scalar Cauchy-Schwarz inequality across $j = 1, \dots, N$ yields
+Observe that $\Tr(X_j Y_j) = \Tr(\sigma_j^{3/2})$. Moreover, setting $A := \bar{\rho}^{1/2}$ and $B_j := \sigma_j^{1/2}$ (both Hermitian positive semidefinite), cyclicity of the trace and the commutator identity $\Tr(A^2 B_j^2) - \Tr(A B_j A B_j) = \frac{1}{2}\|[A, B_j]\|_2^2 \ge 0$ give
+\[
+\Tr(Y_j^2) = \Tr\bigl(A B_j A B_j\bigr) = \Tr(A^2 B_j^2) - \frac{1}{2}\|[A, B_j]\|_2^2 \;\le\; \Tr(\bar{\rho}\sigma_j).
+\]
+Applying the Hilbert-Schmidt Cauchy-Schwarz inequality to each $j$ and then the scalar Cauchy-Schwarz inequality across $j = 1, \dots, N$ yields
 \begin{equation}
 \label{eq:cs-chain}
-\left(\sum_{j=1}^N \Tr(\sigma_j^{3/2})\right)^2 = \left(\sum_{j=1}^N \Tr(X_j Y_j)\right)^2 \;\le\; \left(\sum_{j=1}^N \Tr(X_j^2)\right)\left(\sum_{j=1}^N \Tr(Y_j^2)\right) = \bigl(d_A^2 F_N\bigr)\, \Tr(\bar{\rho}^2).
+\left(\sum_{j=1}^N \Tr(\sigma_j^{3/2})\right)^2 = \left(\sum_{j=1}^N \Tr(X_j Y_j)\right)^2 \;\le\; \left(\sum_{j=1}^N \Tr(X_j^2)\right)\left(\sum_{j=1}^N \Tr(Y_j^2)\right) \;\le\; \bigl(d_A^2 F_N\bigr)\, \Tr(\bar{\rho}^2).
 \end{equation}
 Both traces in~\eqref{eq:cs-chain} evaluate in closed form without representation theory. Since $\sigma_j$ is a rank-$d_A^{N-1}$ projector scaled by $d_A^{-(N-1)}$ (as $\phi^+_{A_0 A_j}$ is rank $1$), every nonzero eigenvalue of $\sigma_j$ equals $d_A^{-(N-1)}$. Hence:
 \begin{itemize}[leftmargin=2em,itemsep=1pt]
@@ -747,8 +767,8 @@ The next structural observation is the linchpin connecting state-level PBT to ex
 Let $\calM : \calL(\calH_A) \to \calL(\calH_B)$ be any CPTP channel with normalized Choi state $\tau_{\calM} = (\id_A \otimes \calM)(\phi^+_A)$. If Alice and Bob execute standard $N$-port PBT using the $N$-copy resource state $\tau_{\calM}^{\otimes N}$ on $(A_1 B_1) \dots (A_N B_N)$ instead of $(\phi^+_A)^{\otimes N}$, then the induced channel $\mathrm{PBT}_N(\tau_{\calM}^{\otimes N}) : \calL(\calH_A) \to \calL(\calH_B)$ satisfies
 \begin{equation}
 \label{eq:pbt-linear}
-\mathrm{PBT}_N\bigl(\tau_{\calM}^{\otimes N}\bigr)(\rho) = p_N\, \calM(\rho) + (1 - p_N)\, \calM\!\left(\frac{I_A}{d_A}\right)
-\qquad \text{for all } \rho \in \calL(\calH_A),
+\mathrm{PBT}_N\bigl(\tau_{\calM}^{\otimes N}\bigr)(X) = p_N\, \calM(X) + (1 - p_N)\Tr(X)\, \calM\!\left(\frac{I_A}{d_A}\right)
+\qquad \text{for all } X \in \calL(\calH_A),
 \end{equation}
 with the exact same scalar $p_N$ from~\eqref{eq:pbt-depol} independent of $\calM$.
 \end{lemma}
@@ -756,10 +776,10 @@ with the exact same scalar $p_N$ from~\eqref{eq:pbt-depol} independent of $\calM
 \begin{proof}
 Write $\tau_{\calM}^{\otimes N} = (\id_{A_1 \dots A_N} \otimes \calM^{\otimes N})\bigl((\phi^+_A)^{\otimes N}\bigr)$. On outcome $j \in \{1, \dots, N\}$, Alice's POVM element $E_j$ acts only on $A_0 A_1 \dots A_N$ and Bob discards $B_{\setminus j}$ and outputs $B_j$. Because $\calM$ is trace-preserving ($\Tr \circ \calM = \Tr$), discarding $B_{\setminus j}$ eliminates $\calM$ on every port $\ell \neq j$ and pulls the remaining copy of $\calM$ on port $j$ strictly outside the measurement and trace:
 \begin{align*}
-\mathrm{PBT}_N\bigl(\tau_{\calM}^{\otimes N}\bigr)(\rho)
-&= \sum_{j=1}^N \Tr_{A_0 A_1 \dots A_N B_{\setminus j}} \Bigl[ (E_j \otimes I_{B_1 \dots B_N}) \bigl(\rho_{A_0} \otimes (\id \otimes \calM)^{\otimes N}((\phi^+)^{\otimes N})\bigr) \Bigr] \\
-&= \calM \left( \sum_{j=1}^N \Tr_{A_0 A_1 \dots A_N B_{\setminus j}} \Bigl[ (E_j \otimes I_{B_1 \dots B_N}) \bigl(\rho_{A_0} \otimes (\phi^+)^{\otimes N}\bigr) \Bigr] \right) \\
-&= \calM\bigl(\Lambda_{\mathrm{PBT}, N}(\rho)\bigr) = p_N\, \calM(\rho) + (1 - p_N)\, \calM\!\left(\frac{I_A}{d_A}\right). \qedhere
+\mathrm{PBT}_N\bigl(\tau_{\calM}^{\otimes N}\bigr)(X)
+&= \sum_{j=1}^N \Tr_{A_0 A_1 \dots A_N B_{\setminus j}} \Bigl[ (E_j \otimes I_{B_1 \dots B_N}) \bigl(X_{A_0} \otimes (\id \otimes \calM)^{\otimes N}((\phi^+)^{\otimes N})\bigr) \Bigr] \\
+&= \calM \left( \sum_{j=1}^N \Tr_{A_0 A_1 \dots A_N B_{\setminus j}} \Bigl[ (E_j \otimes I_{B_1 \dots B_N}) \bigl(X_{A_0} \otimes (\phi^+)^{\otimes N}\bigr) \Bigr] \right) \\
+&= \calM\bigl(\Lambda_{\mathrm{PBT}, N}(X)\bigr) = p_N\, \calM(X) + (1 - p_N)\Tr(X)\, \calM\!\left(\frac{I_A}{d_A}\right). \qedhere
 \end{align*}
 \end{proof}
 
@@ -773,9 +793,9 @@ Fix $d_A \ge 1$, $d_B \ge 2$, $D = d_A d_B$, $N \ge 2$, and $k \ge 1$. If $d_A =
 \]
 where $\calM_{\calN} := a_k\, \calN^* + (1 - a_k)\, \dep$ is a CPTP channel (since $\tau_{\dep} = I_{AB}/(d_A d_B)$). Now feed the $N$ identical Choi states $\tau_{\calM_{\calN}}^{\otimes N}$ into standard $N$-port PBT. By Lemma~\ref{lem:pbt-linear}, the overall physical $(Nk)$-slot parallel comb acts on every $\calN \in \CPTP(A \to B)$ as
 \begin{align}
-\calC_{N,k}^{\mathrm{main}}(\calN^{\otimes Nk})(\rho)
-&= p_N\, \calM_{\calN}(\rho) + (1 - p_N)\, \calM_{\calN}\!\left(\frac{I_A}{d_A}\right) \nonumber \\
-&= p_N a_k\, \calN^*(\rho) + (1 - p_N) a_k\, \calN^*\!\left(\frac{I_A}{d_A}\right) \Tr(\rho) + (1 - a_k)\, \frac{I_B}{d_B}\Tr(\rho). \label{eq:main-comb-action}
+\calC_{N,k}^{\mathrm{main}}(\calN^{\otimes Nk})(X)
+&= p_N\, \calM_{\calN}(X) + (1 - p_N)\Tr(X)\, \calM_{\calN}\!\left(\frac{I_A}{d_A}\right) \nonumber \\
+&= p_N a_k\, \calN^*(X) + (1 - p_N) a_k\, \calN^*\!\left(\frac{I_A}{d_A}\right) \Tr(X) + (1 - a_k)\, \frac{I_B}{d_B}\Tr(X). \label{eq:main-comb-action}
 \end{align}
 Crucially, $\calN^*(I_A/d_A) = \bigl(\calN((I_A/d_A)^*)\bigr)^* = \bigl(\calN(I_A/d_A)\bigr)^{\mathsf{T}}$ is simply the transpose of the single output state $\sigma_{\calN} := \calN(I_A/d_A) \in \mathcal{D}(\C^{d_B})$.
 \item \textbf{Parallel virtual state-transposition comb $\widetilde{\calT}_{Nk}^{\mathrm{prep}}$:} Input $I_A/d_A$ into all $Nk$ parallel slots of $\calN$ to obtain $\sigma_{\calN}^{\otimes Nk}$, then apply the optimal $(Nk)$-copy virtual state-transposition map of Theorem~\ref{thm:state} (with decomposition $\gamma_+^{\mathrm{st}} \calT_+ - \gamma_-^{\mathrm{st}} \calT_-$ satisfying $\gamma_+^{\mathrm{st}} + \gamma_-^{\mathrm{st}} = g_{Nk}(1, d_B)$ and $\gamma_+^{\mathrm{st}} - \gamma_-^{\mathrm{st}} = 1$). This yields an $(Nk)$-slot parallel virtual comb outputting the replacement channel $\rho \mapsto \sigma_{\calN}^{\mathsf{T}} \Tr(\rho) = \calN^*(I_A/d_A)\Tr(\rho)$ with overhead $g_{Nk}(1, d_B) \le 1 + \frac{2\lfloor d_B^2/4\rfloor}{Nk}$.
@@ -912,7 +932,7 @@ Fix any partition $\mu \vdash n$ with $\ell(\mu) \le d$ and shifted row lengths 
 \[
 F(z) := \prod_{j=1}^d \frac{z - \ell_j + 1}{z - \ell_j}.
 \]
-Because the poles $\ell_1, \dots, \ell_d$ are simple and distinct,~\eqref{eq:weyl-ratio} says precisely that $w_r(\mu) = \Res_{z = \ell_r} F(z)$ for every $r \in \{1, \dots, d\}$. Partition $\{1, \dots, d\} = A \sqcup B$ according to the sign of the content $c_r = \ell_r - (d - 1)$:
+Because the poles $\ell_1, \dots, \ell_d$ are distinct and every non-addable row $r$ ($\ell_{r-1} = \ell_r + 1$) produces a removable singularity with zero residue,~\eqref{eq:weyl-ratio} says precisely that $w_r(\mu) = \Res_{z = \ell_r} F(z)$ for every $r \in \{1, \dots, d\}$. (Equivalently, the moment identities below follow directly from partial-fraction expansion of $g_B(z)$ and coefficient comparison at $z = \infty$.) Partition $\{1, \dots, d\} = A \sqcup B$ according to the sign of the content $c_r = \ell_r - (d - 1)$:
 \[
 A := \{ r : \ell_r \ge d - 1 \}, \qquad B := \{ r : \ell_r \le d - 2 \}, \qquad m := |B|, \qquad |A| = d - m.
 \]
@@ -945,9 +965,9 @@ To prove the sharp asymptotic equality~\eqref{eq:thm3-asymp}, set $k := \lfloor 
 \[
 g_A(\ell_{k+1}) = \prod_{j=1}^k \left(1 - \frac{1}{\ell_j - (m - 1)}\right) \;\ge\; \frac{\lfloor n / k \rfloor}{\lfloor n / k \rfloor + k} \xrightarrow[n \to \infty]{} 1.
 \]
-Hence $S_d(\mu^{(n)}) \ge k m \cdot \frac{\lfloor n/k \rfloor}{\lfloor n/k \rfloor + k} \to \lfloor d^2/4 \rfloor$, proving $\lim_{n \to \infty} n(g_n(1, d) - 1) = 2\lfloor d^2/4 \rfloor$. Note that this sharpens the asymptotic constant $8(d-1)^2$ of~\cite{Brzic2026} by a factor strictly exceeding $4$ for all $d \ge 3$ (Lean 4 \texttt{bgsq\_strict\_asymptotic\_improvement}).
+Hence $S_d(\mu^{(n)}) \ge k m \cdot \frac{\lfloor n/k \rfloor}{\lfloor n/k \rfloor + k} \to \lfloor d^2/4 \rfloor$, proving $\lim_{n \to \infty} n(g_n(1, d) - 1) = 2\lfloor d^2/4 \rfloor$. Comparing against the leading asymptotic constant $2(d-1)^2$ of the white-noise visibility construction in~\cite{Brzic2026} gives the exact improvement ratio $\frac{(d-1)^2}{\lfloor d^2/4 \rfloor}$, which strictly exceeds $1$ for every $d \ge 3$ (e.g., factor $2$ at $d = 3$, $9/4$ at $d = 4$, $8/3$ at $d = 5$; Lean 4 \texttt{bgsq\_strict\_asymptotic\_improvement} proves $d^2 < 4(d-1)^2$, i.e., $2\lfloor d^2/4\rfloor \le \frac{d^2}{2} < 2(d-1)^2$ for all $d \ge 3$) and approaches $4$ from below as $d \to \infty$.
 
-Finally, for part~(c), for $d \in \{2, 3\}$ we already proved in part~(a) that $\mu = (n)$ maximizes $S_d(\mu)$ for all $n \ge 1$. For $d \ge 4$, exhaustive exact-rational evaluation of~\eqref{eq:thm3-exact} over all partitions $\mu \vdash n$ ($\ell(\mu) \le d$) in certificate \texttt{C05} verifies that $\mu = (n)$ maximizes $S_d(\mu)$ (with no strict mixed-state exceedance) for every $n < n_{\mathrm{crit}}(d)$, with exact mixed-pure ties at $(d, n) = (4, 8)$ ($\mu = (4,4)$ gives $S_4 = 8/3 = S_4((8))$) and $(d, n) = (6, 4)$ ($\mu = (2,2)$ gives $S_6 = 4 = S_6((4))$), while strict mixed-state dominance holds at $n = n_{\mathrm{crit}}(d)$:
+Finally, for part~(c), for $d \in \{2, 3\}$ we already proved in part~(a) that $\mu = (n)$ maximizes $S_d(\mu)$ for all $n \ge 1$. For $d \ge 4$, exhaustive exact-rational evaluation of~\eqref{eq:thm3-exact} over all partitions $\mu \vdash n$ ($\ell(\mu) \le d$) in certificate \texttt{C05} verifies that $\mu = (n)$ maximizes $S_d(\mu)$ (with no strict mixed-state exceedance) for every $n < n_{\mathrm{crit}}(d)$ (specifically, at $d = 4$ the mixed-sector maxima $\max_{\mu \neq (n)} S_4(\mu)$ for $n = 4, 5, 6, 7, 8$ are $2, \frac{32}{15}, \frac{12}{5}, \frac{5}{2}, \frac{8}{3}$, compared against pure-state values $\frac{12}{5}, \frac{5}{2}, \frac{18}{7}, \frac{21}{8}, \frac{8}{3}$), with exact mixed-pure ties at $(d, n) = (4, 8)$ ($\mu = (4,4)$ gives $S_4 = 8/3 = S_4((8))$) and $(d, n) = (6, 4)$ ($\mu = (2,2)$ gives $S_6 = 4 = S_6((4))$), while strict mixed-state dominance holds at $n = n_{\mathrm{crit}}(d)$:
 \begin{itemize}[leftmargin=2em,itemsep=1pt]
 \item $d = 4$: $n_{\mathrm{crit}}(4) = 9$, where $\mu = (5,4)$ gives $g_9(1,4) = \frac{169}{105} > \frac{8}{5}$;
 \item $d = 5$: $n_{\mathrm{crit}}(5) = 6$, where $\mu = (3,3)$ gives $g_6(1,5) = \frac{11}{5} > \frac{15}{7}$;
@@ -973,7 +993,7 @@ Clearly $\widetilde{C}_\pm \succeq 0$. Tracing out $B_0$ and applying the ICO no
 \[
 \Tr_{B_1 \dots B_n}\Bigl[\Tr_{B_0}(\widetilde{C}_\pm)\bigl(\rho_1^{\mathsf{T}} \otimes \dots \otimes \rho_n^{\mathsf{T}}\bigr)\Bigr] = \bra{0} \gamma_\pm I_{A_0} \ket{0} = \gamma_\pm \qquad \forall \rho_1, \dots, \rho_n \in \mathcal{D}(\C^{d_B}),
 \]
-which by polarization forces $\Tr_{B_0}(\widetilde{C}_\pm) = \gamma_\pm I_{B_1 \dots B_n}$. Finally, evaluating~\eqref{eq:virtual-action} on $\calN_\rho$ and projecting onto $\ketbra{0}{0}_{A_0}$ yields $\Tr_{B_1 \dots B_n}\bigl[(\widetilde{C}_+ - \widetilde{C}_-)(I_{B_0} \otimes (\rho^{\mathsf{T}})^{\otimes n})\bigr] = \rho^{\mathsf{T}}$ for all $\rho \in \mathcal{D}(\C^{d_B})$. Hence $(\widetilde{C}_+, \widetilde{C}_-)$ is a valid $n$-copy virtual state-transposition protocol on $\C^{d_B}$ with overhead $\gamma_+ + \gamma_-$. Taking the infimum over $(C_+, C_-)$ gives $g_n^{\mathrm{ICO}}(d_A, d_B) \ge g_n(1, d_B) \ge 1 + \frac{2(d_B - 1)}{n + 1}$.
+which by multilinearity (since $\mathcal{D}(\C^{d_B})$ spans $\calL(\C^{d_B})$) forces $\Tr_{B_0}(\widetilde{C}_\pm) = \gamma_\pm I_{B_1 \dots B_n}$. Finally, evaluating~\eqref{eq:virtual-action} on $\calN_\rho$ and projecting onto $\ketbra{0}{0}_{A_0}$ yields $\Tr_{B_1 \dots B_n}\bigl[(\widetilde{C}_+ - \widetilde{C}_-)(I_{B_0} \otimes (\rho^{\mathsf{T}})^{\otimes n})\bigr] = \rho^{\mathsf{T}}$ for all $\rho \in \mathcal{D}(\C^{d_B})$. Hence $(\widetilde{C}_+, \widetilde{C}_-)$ is a valid $n$-copy virtual state-transposition protocol on $\C^{d_B}$ with overhead $\gamma_+ + \gamma_-$. Taking the infimum over $(C_+, C_-)$ gives $g_n^{\mathrm{ICO}}(d_A, d_B) \ge g_n(1, d_B) \ge 1 + \frac{2(d_B - 1)}{n + 1}$.
 \end{proof}
 
 \begin{figure}[t]
@@ -1050,15 +1070,16 @@ which by polarization forces $\Tr_{B_0}(\widetilde{C}_\pm) = \gamma_\pm I_{B_1 \
   \fill[red!25,opacity=0.8] (0.88,0.716) to (5.28,3.841) to (5.28,3.875) to (0.88,0.750) to cycle;
   \draw[very thick,red!75!black] (0.88,0.733) to (5.28,3.858);
   \node[font=\scriptsize,red!75!black,anchor=west] at (5.36,4.75) {$g_1(d_A,4)$};
-  \node[font=\scriptsize,red!75!black,anchor=west] at (5.36,3.86) {$g_2(d_A,4)$};
+  \node[font=\scriptsize,red!75!black,anchor=west] at (5.36,3.86) {$g_2(d_A,4)$ band};
 
   % dB = 3: g1 = 2*dA + 1 (dashed blue), g2 sandwich [(16/9)*dA + 9/19, (16/9)*dA + 5/9]
   \draw[thick,blue!75!black,dashed] plot coordinates {
     (0.88, 0.750) (1.76, 1.250) (2.64, 1.750) (3.52, 2.250) (4.40, 2.750) (5.28, 3.250)
   };
+  \fill[blue!25,opacity=0.8] (0.88,0.563) to (5.28,2.785) to (5.28,2.806) to (0.88,0.583) to cycle;
   \draw[very thick,blue!75!black] (0.88,0.573) to (5.28,2.796);
   \node[font=\scriptsize,blue!75!black,anchor=west] at (5.36,3.25) {$g_1(d_A,3)$};
-  \node[font=\scriptsize,blue!75!black,anchor=west] at (5.36,2.78) {$g_2(d_A,3)$};
+  \node[font=\scriptsize,blue!75!black,anchor=west] at (5.36,2.78) {$g_2(d_A,3)$ band};
 
   % dB = 2: g1 = dA + 1 (dashed teal), g2 = dA + 2/3 (EXACT solid teal)
   \draw[thick,teal!70!black,dashed] plot coordinates {
@@ -1078,7 +1099,7 @@ which by polarization forces $\Tr_{B_0}(\widetilde{C}_\pm) = \gamma_\pm I_{B_1 \
   \node[font=\footnotesize\bfseries] at (3.2,-0.92) {(b) Two-slot sandwich vs.\ single-slot $g_1$};
 \end{scope}
 \end{tikzpicture}
-\caption{(a) Exact rescaled virtual state-transposition overhead $n(g_n(1,6)-1)$ from Theorem~\ref{thm:state} (solid blue), showing exact coincidence with the pure-state curve $10n/(n+1)$ (dotted teal) for $n \le 4$, the mixed-state phase transition at $n_{\mathrm{crit}}(6) = 5$ ($\mu = (3,2)$), and ascent beyond the pure-state ceiling $2(d-1)=10$ toward the exact universal ceiling $2\lfloor d^2/4\rfloor = 18$. (b) Two-slot virtual channel conjugation overhead $g_2(d_A,d_B)$ (solid bands of uniform width $\Delta_2(d_B) < 1/3$, exact line at $d_B = 2$) compared with single-slot $g_1(d_A,d_B)$ (dashed) for $d_B \in \{2,3,4\}$.}
+\caption{(a) Exact rescaled virtual state-transposition overhead $n(g_n(1,6)-1)$ from Theorem~\ref{thm:state} (solid blue), showing exact coincidence with the pure-state curve $10n/(n+1)$ (dotted teal) for $n \le 4$, the mixed-state phase transition at $n_{\mathrm{crit}}(6) = 5$ ($\mu = (3,2)$), and ascent beyond the pure-state ceiling $2(d-1)=10$ toward the exact universal ceiling $2\lfloor d^2/4\rfloor = 18$. (b) Proved two-slot rational sandwich bands (shaded envelopes with solid midlines, pointwise width $\Delta_2(d_B) < 1/3$ for $d_B \in \{3,4\}$; exact line $d_A + \frac{2}{3}$ at $d_B = 2$) compared with single-slot $g_1(d_A,d_B)$ (dashed) for $d_B \in \{2,3,4\}$.}
 \label{fig:main}
 \end{figure}
 
@@ -1087,20 +1108,20 @@ Figure~\ref{fig:main} displays both the mixed-state phase transition at $d = 6$ 
 \section{Machine Verification Architecture and Open Directions}
 \label{sec:verification}
 
-To ensure complete mathematical reproducibility across all symbolic, matrix-level, and formal layers, every result in this monograph is independently verified by a three-layer public verification stack hosted under the MIT license:\\
+To support independent reproducibility and make explicit the exact verification scope of each computational artifact, we maintain a three-layer companion repository under the MIT license:\\
 \centerline{\url{https://github.com/lluiseriksson/virtual-channel-conjugation}}
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Layer 1 (Zero-Float Exact Bivariate-Polynomial Certificate Engine):} The standalone Python script \texttt{scripts/verify\_zero\_float.py} passes a strict AST audit \texttt{AST=(0,0,0)} (zero floating-point literals, zero \texttt{float()} conversions, zero floating-point library imports), implements an exact pure-stdlib bivariate polynomial ring \texttt{Poly2} over $\Q[d_A,d_B]$, and generates six exact $\Q$-certified JSON records (\texttt{C01.json} through \texttt{C06.json} plus SHA-256 \texttt{MANIFEST.json}): the $18$-dimensional real symmetric basis of the $20$-dimensional commutant and $13$ canonical diagrams (\texttt{C01}); universal $\Q[d_A,d_B]$ polynomial verification of all $13$ primal action equations, all $8$ primal causality equations, and both TP normalizations together with finite-grid PSD checks across $30$ pairs $(d_A, d_B) \in \{1,\dots,6\} \times \{2,\dots,6\}$ (\texttt{C02}); universal $\Q[d_A,d_B]$ polynomial verification of all $36$ factored dual slack entries of Table~\ref{tab:dual}, the dual objective~\eqref{eq:dual-obj}, and small-dimension kernel annihilation at $d_A = 1$, $d_A = 2$, and $d_B = 2$ together with finite-grid PSD checks (\texttt{C03}); the exact $4 \times 4$ ICO collapse determinant for $d_A \in \{2,\dots,12\}$ (\texttt{C04}); exact state-transposition minimax values, mixed-pure ties at $(4,8)$ and $(6,4)$, phase-transition thresholds $n_{\mathrm{crit}}(4..8)$, and two-row domination checks through $n = 20$ (\texttt{C05}); and finite-$n$ explicit parallel convergence points (\texttt{C06}).
-\item \textbf{Layer 2 (Independent Matrix-Level \texttt{pytest} Suite):} \texttt{tests/test\_suite.py} (\texttt{pytest -v -W error}, 22/22 passing with zero warnings) independently builds explicit $d_A^3 d_B^3 \times d_A^3 d_B^3$ Choi matrices $C_+, C_-$ at $(d_A, d_B) \in \{(2,2),(2,3),(3,2)\}$, checking PSD eigenvalues, parallel causality, and exact channel conjugation on $15$ random non-unital complex Kraus channels (error $< 10^{-12}$); builds explicit Jucys-Murphy physical state-transposition Choi matrices at $(D, k) \in \{(2,1),(2,2),(2,3),(3,1),(3,2)\}$; builds explicit $N$-port PBT PGM POVMs at $(d_A, N) \in \{(2,2),(2,3),(2,4),(3,2)\}$ and verifies Lemmas~\ref{lem:pbt-cs} and~\ref{lem:pbt-linear} on random channels (error $< 10^{-12}$); performs a true end-to-end matrix composition of the explicit $16 \times 16$ Jucys-Murphy Choi matrix into the explicit $16 \times 16$ $3$-port PBT POVM matrices on $10$ random complex qubit channels (error $< 10^{-12}$); includes negative tamper-resistance tests verifying that corrupted primal or dual blocks fail PSD certification; and verifies Theorem~\ref{thm:state} directly on explicit Schur-Weyl matrices at $(n,d) \in \{(1,2),(2,2),(3,2),(1,3),(2,3),(3,3),(2,4)\}$.
-\item \textbf{Layer 3 (Pure-\texttt{Init} Lean 4.36.0 Formalization):} \texttt{lean/VirtualConjugation.lean} compiles cleanly with zero external dependencies (\texttt{lake build {-}{-}wfail}, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}, zero \texttt{grind}) and passes kernel replay (\texttt{lake env leanchecker {-}{-}fresh VirtualConjugation}). It contains $44$ theorems in total: $41$ audited scalar polynomial and integer-inequality statements listed in \texttt{lean/AuditAxioms.lean} (36 universally quantified over $\Z$ and 5 ground threshold/specialization inequalities) plus $3$ positivity lemmas, all strictly within \{\texttt{propext}, \texttt{Quot.sound}\}. We explicitly distinguish verification scope across layers: Lean 4 kernel-checks every scalar rank-1 determinant, primal causality cancellation, ICO collapse determinant positivity, dual quartic sum-of-squares positivity ($P_3, P_4 > 0$), uniform sandwich gap $< 1/3$, $d = 3$ and $n = 3$ pure-state dominance, $n = 4$ bifurcation at $d = 7$, universal two-row even/odd dominance for $n \ge n_{\mathrm{crit}}(d)$, residue upper bound, boundary mixed-state thresholds, PBT depolarizing conversion, and Jucys-Murphy visibility ratio, while operator-level Wedderburn basis identities and matrix contractions are certified by Layers 1 and 2.
+\item \textbf{Layer 1 (Zero-Float Exact Bivariate-Polynomial Verifier):} The standalone Python script \texttt{scripts/verify\_zero\_float.py} passes a syntactic AST check \texttt{AST=(0,0,0)} (zero floating-point literals, zero \texttt{float()} calls, zero floating-point library imports), implements an exact pure-stdlib bivariate polynomial ring \texttt{Poly2} over $\Q[d_A,d_B]$, and produces six JSON verification records (\texttt{C01.json} through \texttt{C06.json} plus SHA-256 \texttt{MANIFEST.json}): the $18$-dimensional real symmetric basis of the $20$-dimensional commutant, exact rational Gaussian-elimination rank $\operatorname{rank}(M_{\mathrm{act}}) = 12$, and symbolic $\Q[d_A,d_B]$ verification of Lemma~\ref{lem:kernel-exact}'s abstract identities $R \widehat{\mathcal{P}}_{\mathrm{ch}} = R$ and $\widehat{\mathcal{P}}_{\mathrm{ch}} R = \widehat{\mathcal{P}}_{\mathrm{ch}}$ on all $36$ basis pairs (\texttt{C01}); universal $\Q[d_A,d_B]$ verification of all $13$ primal action equations, all $8$ primal causality equations, and both TP normalizations together with $30$ finite-grid PSD checks (\texttt{C02}); universal $\Q[d_A,d_B]$ verification of all $36$ factored dual slack entries of Table~\ref{tab:dual}, the dual objective~\eqref{eq:dual-obj}, and small-dimension kernel annihilation at $d_A = 1$, $d_A = 2$, and $d_B = 2$ (\texttt{C03}); the exact $4 \times 4$ ICO collapse determinant for $d_A \in \{2,\dots,12\}$ (\texttt{C04}); exact state-transposition minimax values, $d = 4$ mixed-sector maxima for $n = 4,\dots,8$, mixed-pure ties at $(4,8)$ and $(6,4)$, phase-transition thresholds $n_{\mathrm{crit}}(4..8)$, and two-row domination checks through $n = 20$ (\texttt{C05}); and finite-$n$ explicit parallel convergence evaluations (\texttt{C06}).
+\item \textbf{Layer 2 (Independent Floating-Point Matrix \texttt{pytest} Suite):} \texttt{tests/test\_suite.py} (\texttt{pytest -v -W error}, 26/26 passing with zero warnings, numerical tolerances $10^{-12}$) independently builds explicit $d_A^3 d_B^3 \times d_A^3 d_B^3$ Choi matrices $C_+, C_-$ at $(d_A, d_B) \in \{(2,2),(2,3),(3,2)\}$, checking PSD eigenvalues, parallel causality, and channel conjugation on $15$ random non-unital complex Kraus channels; builds explicit Jucys-Murphy Choi matrices at $(D, k) \in \{(2,1),(2,2),(2,3),(3,1),(3,2)\}$; builds explicit $N$-port PBT PGM POVMs at $(d_A, N) \in \{(2,2),(2,3),(2,4),(3,2)\}$ and verifies Lemma~\ref{lem:pbt-cs} (including the explicit commutator trace identity $\Tr(A^2 B^2) - \Tr(ABAB) = \frac{1}{2}\|[A, B]\|_2^2 > 0$) and Lemma~\ref{lem:pbt-linear} on both density matrices and general non-unit-trace operators (including $X = 0$ and traceless $X$); performs a full end-to-end matrix composition of the $16 \times 16$ Jucys-Murphy Choi matrix, $16 \times 16$ $3$-port PBT POVM matrices, and explicit $16 \times 16$ signed Schur-Weyl state-transposition branches $(C_+^{\mathrm{st}}, C_-^{\mathrm{st}})$ on $10$ random complex qubit channels; verifies negative tamper rejection for corrupted primal/dual PSD data and corrupted manifest digests; and checks Theorem~\ref{thm:state} directly on explicit Schur-Weyl matrices plus the mixed-state-dominant point $(n=4, d=7)$.
+\item \textbf{Layer 3 (Pure-\texttt{Init} Lean 4.36.0 Formalization of Scalar Core Obligations):} \texttt{lean/\allowbreak VirtualConjugation.lean} compiles cleanly with zero external dependencies (\texttt{lake build {-}{-}wfail}, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}, zero \texttt{grind}) and passes kernel replay (\texttt{lake env leanchecker {-}{-}fresh VirtualConjugation}). It contains $44$ theorems: $41$ audited scalar polynomial and integer-inequality obligations listed in \texttt{lean/AuditAxioms.lean} (36 universally quantified over $\Z$ and 5 ground threshold/specialization inequalities) plus $3$ positivity lemmas, all strictly within \{\texttt{propext}, \texttt{Quot.sound}\}. We explicitly bound its scope: Lean 4 kernel-checks the scalar polynomial cancellations, rank-1 block determinants, ICO determinant positivity, quartic sum-of-squares positivity ($P_3, P_4 > 0$), pointwise sandwich gap $< 1/3$, $d=3$ and $n=3$ dominance, $n=4$ bifurcation, even/odd two-row dominance reductions (given their elementary quadratic positivity hypotheses), residue bound identity, boundary threshold inequalities, and PBT/JM scalar conversions, whereas operator-level Wedderburn basis algebra, diagrammatic contractions, and Hilbert-space matrix checks are handled by Layers 1 and 2 and the analytic proofs in Sections~\ref{sec:prelim} through~\ref{sec:state}.
 \end{enumerate}
 
 \paragraph{Open Directions.}
-Two sharp refinements remain attractive targets for future work:
+Two sharp refinements remain open:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \textbf{Tight Dimension Dependence of the $O(1/n)$ Asymptotic Rate:} For fixed $(d_A, d_B)$, Zhang~\cite{Zhang2026} achieved an $O(1/n)$ parallel swap-comb rate matching Theorem~\ref{thm:universal-lb}'s $\Omega(1/n)$ decay, whereas our operational PBT+JM circuit (Theorem~\ref{thm:asymptotic}) achieves an explicit polynomial dimension scaling $O(d_A^2 d_B / \sqrt{n})$. Determining the exact joint dependence of $g_n^{\mathrm{par}}(d_A, d_B) - 1$ on $(d_A, d_B, n)$ (and whether optimal generalized PBT~\cite{Christandl2021} tightens the circuit-level rate to $O(n^{-2/3})$ or $O(n^{-1})$) remains open.
-\item \textbf{ICO vs.\ Sequential Separation at $n \ge 3$:} Theorem~\ref{thm:two-slot}(a) establishes complete architectural collapse $g_2^{\mathrm{ICO}} = g_2^{\mathrm{seq}} = g_2^{\mathrm{par}}$ at $n = 2$, while Zhang~\cite{Zhang2026} certified strict adaptive advantage $g_n^{\mathrm{seq}}(2,2) < g_n^{\mathrm{par}}(2,2)$ at $n \in \{3, 4\}$. Determining whether deterministic indefinite causal order strictly outperforms sequential combs ($g_n^{\mathrm{ICO}}(d_A, d_B) < g_n^{\mathrm{seq}}(d_A, d_B)$) for $n \ge 3$ remains open.
+\item \textbf{Tight Joint Dimension Dependence of the $O(1/n)$ Asymptotic Rate:} For fixed $(d_A, d_B)$, Zhang~\cite{Zhang2026a} achieved an $O(1/n)$ parallel swap-comb rate matching Theorem~\ref{thm:universal-lb}'s $\Omega(1/n)$ decay, whereas our operational JM+PBT circuit (Theorem~\ref{thm:asymptotic}) achieves an explicit polynomial dimension scaling $O(d_A^2 d_B / \sqrt{n})$. Determining the exact joint dependence of $g_n^{\mathrm{par}}(d_A, d_B) - 1$ on $(d_A, d_B, n)$ (and whether optimal generalized PBT~\cite{Christandl2021} tightens the circuit-level rate to $O(n^{-2/3})$ or $O(n^{-1})$) remains open.
+\item \textbf{ICO vs.\ Sequential Separation at $n \ge 3$:} Theorem~\ref{thm:two-slot}(a) establishes complete architectural collapse $g_2^{\mathrm{ICO}} = g_2^{\mathrm{seq}} = g_2^{\mathrm{par}}$ at $n = 2$, while Zhang~\cite{Zhang2026a,Zhang2026b} certified strict adaptive advantage $g_n^{\mathrm{seq}} < g_n^{\mathrm{par}}$ at $n \in \{3, 4\}$. Determining whether deterministic indefinite causal order strictly outperforms sequential combs ($g_n^{\mathrm{ICO}}(d_A, d_B) < g_n^{\mathrm{seq}}(d_A, d_B)$) for $n \ge 3$ remains open.
 \end{enumerate}
 
 \appendix
@@ -1131,7 +1152,7 @@ z_{-,3} &= -\frac{(d_A - 2)(d_A - 1)(d_B - 2)(11 d_B^2 - 4 d_B + 2)}{D_3 (d_B + 
 Notice that $\langle y, y_{\mathrm{act}} \rangle = y_2 = \frac{4 d_A d_B^4 - 2 d_A d_B^2 - 2 d_A + 9 d_B^2}{3 d_B(2 d_B^2 + 1)} = \frac{2(d_B^2 - 1)}{3 d_B} d_A + \frac{3 d_B}{2 d_B^2 + 1}$ directly by polynomial factorization $4 d_B^4 - 2 d_B^2 - 2 = 2(d_B^2 - 1)(2 d_B^2 + 1)$.
 
 \begin{thebibliography}{99}
-\small
+\small\raggedright
 
 \bibitem{Zhu2026}
 C.~Zhu, Z.~Tang, G.~Zhen, Y.~Li, G.~Bai, and X.~Wang,
@@ -1140,19 +1161,25 @@ arXiv:2602.05828 (2026); open problem registered as QIQCOP \texttt{op\_06e9f0c7b
 
 \bibitem{Brzic2026}
 V.~Brzi\'c, D.~Grinko, M.~Studzi\'nski, and M.~T.~Quintino,
-\emph{Quantum State Transposition with Multiple Copies},
+\emph{Optimal Pure State Cloning and Transposition Are Complementary Channels},
 arXiv:2603.23628v2 (2026).
 
-\bibitem{Zhang2026}
+\bibitem{Jing2026}
+M.~Jing, M.~Guo, H.~Yao, and X.~Wang,
+\emph{Exact Virtual Channel Programming with Vanishing Excess Overhead},
+arXiv:2609.01419 (2026).
+
+\bibitem{Zhang2026a}
 Y.~Zhang,
 \emph{Partial Progress on Multi-slot Virtual Channel Conjugation},
 unrefereed research note (14 September 2026),\\
 \url{https://yuxuanzhang1995.github.io/assets/pdf/agentic/multi-slot-conjugation.pdf}.
 
-\bibitem{He2026}
-Z.~He,
-\emph{The Exact Two-Query Cost of Virtual Conjugation for Qubit-to-Qutrit Channels},
-Zenodo preprint (2026).
+\bibitem{Zhang2026b}
+Y.~Zhang,
+\emph{Adaptive Advantage and Exact Costs for Quantum Channel Conjugation},
+unrefereed working draft (December 2026),\\
+\url{https://yuxuanzhang1995.github.io/assets/pdf/agentic/adaptive-channel-conjugation-v1.pdf}.
 
 \bibitem{BeigiKonig2011}
 S.~Beigi and R.~K\"onig,
