@@ -1,0 +1,286 @@
+{
+  "all_13_diagrams_exact": true,
+  "all_parallel_causal": true,
+  "all_psd": true,
+  "all_strictly_below_g1": true,
+  "cases_verified": 30,
+  "certificate": "C02",
+  "samples": [
+    {
+      "dA": 1,
+      "dB": 2,
+      "g1": "2",
+      "g2_ub": "5/3",
+      "gamma_minus": "1/3",
+      "gamma_plus": "4/3",
+      "saving": "1/3"
+    },
+    {
+      "dA": 1,
+      "dB": 3,
+      "g1": "3",
+      "g2_ub": "7/3",
+      "gamma_minus": "2/3",
+      "gamma_plus": "5/3",
+      "saving": "2/3"
+    },
+    {
+      "dA": 1,
+      "dB": 4,
+      "g1": "4",
+      "g2_ub": "3",
+      "gamma_minus": "1",
+      "gamma_plus": "2",
+      "saving": "1"
+    },
+    {
+      "dA": 1,
+      "dB": 5,
+      "g1": "5",
+      "g2_ub": "11/3",
+      "gamma_minus": "4/3",
+      "gamma_plus": "7/3",
+      "saving": "4/3"
+    },
+    {
+      "dA": 1,
+      "dB": 6,
+      "g1": "6",
+      "g2_ub": "13/3",
+      "gamma_minus": "5/3",
+      "gamma_plus": "8/3",
+      "saving": "5/3"
+    },
+    {
+      "dA": 2,
+      "dB": 2,
+      "g1": "3",
+      "g2_ub": "8/3",
+      "gamma_minus": "5/6",
+      "gamma_plus": "11/6",
+      "saving": "1/3"
+    },
+    {
+      "dA": 2,
+      "dB": 3,
+      "g1": "5",
+      "g2_ub": "37/9",
+      "gamma_minus": "14/9",
+      "gamma_plus": "23/9",
+      "saving": "8/9"
+    },
+    {
+      "dA": 2,
+      "dB": 4,
+      "g1": "7",
+      "g2_ub": "11/2",
+      "gamma_minus": "9/4",
+      "gamma_plus": "13/4",
+      "saving": "3/2"
+    },
+    {
+      "dA": 2,
+      "dB": 5,
+      "g1": "9",
+      "g2_ub": "103/15",
+      "gamma_minus": "44/15",
+      "gamma_plus": "59/15",
+      "saving": "32/15"
+    },
+    {
+      "dA": 2,
+      "dB": 6,
+      "g1": "11",
+      "g2_ub": "74/9",
+      "gamma_minus": "65/18",
+      "gamma_plus": "83/18",
+      "saving": "25/9"
+    },
+    {
+      "dA": 3,
+      "dB": 2,
+      "g1": "4",
+      "g2_ub": "11/3",
+      "gamma_minus": "4/3",
+      "gamma_plus": "7/3",
+      "saving": "1/3"
+    },
+    {
+      "dA": 3,
+      "dB": 3,
+      "g1": "7",
+      "g2_ub": "53/9",
+      "gamma_minus": "22/9",
+      "gamma_plus": "31/9",
+      "saving": "10/9"
+    },
+    {
+      "dA": 3,
+      "dB": 4,
+      "g1": "10",
+      "g2_ub": "8",
+      "gamma_minus": "7/2",
+      "gamma_plus": "9/2",
+      "saving": "2"
+    },
+    {
+      "dA": 3,
+      "dB": 5,
+      "g1": "13",
+      "g2_ub": "151/15",
+      "gamma_minus": "68/15",
+      "gamma_plus": "83/15",
+      "saving": "44/15"
+    },
+    {
+      "dA": 3,
+      "dB": 6,
+      "g1": "16",
+      "g2_ub": "109/9",
+      "gamma_minus": "50/9",
+      "gamma_plus": "59/9",
+      "saving": "35/9"
+    },
+    {
+      "dA": 4,
+      "dB": 2,
+      "g1": "5",
+      "g2_ub": "14/3",
+      "gamma_minus": "11/6",
+      "gamma_plus": "17/6",
+      "saving": "1/3"
+    },
+    {
+      "dA": 4,
+      "dB": 3,
+      "g1": "9",
+      "g2_ub": "23/3",
+      "gamma_minus": "10/3",
+      "gamma_plus": "13/3",
+      "saving": "4/3"
+    },
+    {
+      "dA": 4,
+      "dB": 4,
+      "g1": "13",
+      "g2_ub": "21/2",
+      "gamma_minus": "19/4",
+      "gamma_plus": "23/4",
+      "saving": "5/2"
+    },
+    {
+      "dA": 4,
+      "dB": 5,
+      "g1": "17",
+      "g2_ub": "199/15",
+      "gamma_minus": "92/15",
+      "gamma_plus": "107/15",
+      "saving": "56/15"
+    },
+    {
+      "dA": 4,
+      "dB": 6,
+      "g1": "21",
+      "g2_ub": "16",
+      "gamma_minus": "15/2",
+      "gamma_plus": "17/2",
+      "saving": "5"
+    },
+    {
+      "dA": 5,
+      "dB": 2,
+      "g1": "6",
+      "g2_ub": "17/3",
+      "gamma_minus": "7/3",
+      "gamma_plus": "10/3",
+      "saving": "1/3"
+    },
+    {
+      "dA": 5,
+      "dB": 3,
+      "g1": "11",
+      "g2_ub": "85/9",
+      "gamma_minus": "38/9",
+      "gamma_plus": "47/9",
+      "saving": "14/9"
+    },
+    {
+      "dA": 5,
+      "dB": 4,
+      "g1": "16",
+      "g2_ub": "13",
+      "gamma_minus": "6",
+      "gamma_plus": "7",
+      "saving": "3"
+    },
+    {
+      "dA": 5,
+      "dB": 5,
+      "g1": "21",
+      "g2_ub": "247/15",
+      "gamma_minus": "116/15",
+      "gamma_plus": "131/15",
+      "saving": "68/15"
+    },
+    {
+      "dA": 5,
+      "dB": 6,
+      "g1": "26",
+      "g2_ub": "179/9",
+      "gamma_minus": "85/9",
+      "gamma_plus": "94/9",
+      "saving": "55/9"
+    },
+    {
+      "dA": 6,
+      "dB": 2,
+      "g1": "7",
+      "g2_ub": "20/3",
+      "gamma_minus": "17/6",
+      "gamma_plus": "23/6",
+      "saving": "1/3"
+    },
+    {
+      "dA": 6,
+      "dB": 3,
+      "g1": "13",
+      "g2_ub": "101/9",
+      "gamma_minus": "46/9",
+      "gamma_plus": "55/9",
+      "saving": "16/9"
+    },
+    {
+      "dA": 6,
+      "dB": 4,
+      "g1": "19",
+      "g2_ub": "31/2",
+      "gamma_minus": "29/4",
+      "gamma_plus": "33/4",
+      "saving": "7/2"
+    },
+    {
+      "dA": 6,
+      "dB": 5,
+      "g1": "25",
+      "g2_ub": "59/3",
+      "gamma_minus": "28/3",
+      "gamma_plus": "31/3",
+      "saving": "16/3"
+    },
+    {
+      "dA": 6,
+      "dB": 6,
+      "g1": "31",
+      "g2_ub": "214/9",
+      "gamma_minus": "205/18",
+      "gamma_plus": "223/18",
+      "saving": "65/9"
+    }
+  ],
+  "title": "Universal All-(dA, dB) Exact Rational Two-Slot Parallel Virtual Comb",
+  "universal_symbolic_Q_dA_dB": {
+    "primal_action_13_identities_in_Q_dA_dB": true,
+    "primal_causality_8_identities_in_Q_dA_dB": true,
+    "primal_tp_normalizations_in_Q_dA_dB": true
+  }
+}

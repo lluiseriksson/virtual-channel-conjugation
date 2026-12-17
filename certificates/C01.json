@@ -1,0 +1,27 @@
+{
+  "all_coeffs_strictly_rational": true,
+  "basis_dim": 18,
+  "canonical_diagrams_count": 13,
+  "certificate": "C01",
+  "labels": [
+    "(T0,T0)",
+    "(T0,M0)",
+    "(T0,M1)",
+    "(T0,A0)",
+    "(M0,T0)",
+    "(M1,T0)",
+    "(M0,M0)",
+    "(M01,M01)",
+    "(M1,M1)",
+    "(M0,M1)",
+    "(M01,M10)",
+    "(M1,M0)",
+    "(M1,A0)",
+    "(M0,A0)",
+    "(A0,T0)",
+    "(A0,M1)",
+    "(A0,M0)",
+    "(A0,A0)"
+  ],
+  "title": "18-Dim Real Symmetric Subspace of 20-Dim S_3 x S_3 Commutant & 13 Canonical Diagrams (Generic Rank 12)"
+}

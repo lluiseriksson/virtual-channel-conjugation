@@ -1,0 +1,48 @@
+{
+  "certificate": "C04",
+  "dA_2_augmented_det": "-72",
+  "dA_2_null_is_antisymmetrizer": true,
+  "dA_ge_3_cases": [
+    {
+      "dA": 3,
+      "det": "80"
+    },
+    {
+      "dA": 4,
+      "det": "120"
+    },
+    {
+      "dA": 5,
+      "det": "168"
+    },
+    {
+      "dA": 6,
+      "det": "224"
+    },
+    {
+      "dA": 7,
+      "det": "288"
+    },
+    {
+      "dA": 8,
+      "det": "360"
+    },
+    {
+      "dA": 9,
+      "det": "440"
+    },
+    {
+      "dA": 10,
+      "det": "528"
+    },
+    {
+      "dA": 11,
+      "det": "624"
+    },
+    {
+      "dA": 12,
+      "det": "728"
+    }
+  ],
+  "title": "Exact ICO = Sequential = Parallel Architecture Collapse Determinant at n = 2"
+}

@@ -1,0 +1,57 @@
+name: Verification Suite
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  python-exact-and-matrix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical test dependencies
+        run: python -m pip install --upgrade pip pytest numpy scipy
+      - name: Layer 1 - Zero-float exact-rational certificates (AST=(0,0,0))
+        run: python -W error scripts/verify_zero_float.py
+      - name: Layer 2 - Independent matrix-level pytest suite
+        run: pytest -v -W error tests/test_suite.py
+
+  lean4-pure-init:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build pure-Init Lean 4.36.0 theorems (--wfail)
+        working-directory: lean
+        run: |
+          lake build --wfail
+      - name: Verify constructive axiom allowlist (propext, Quot.sound only)
+        working-directory: lean
+        run: |
+          lake env lean AuditAxioms.lean > axioms.out
+          cat axioms.out
+          python3 - <<'PY'
+          import re, sys
+          txt = open("axioms.out").read()
+          lines = [l.strip() for l in txt.splitlines() if "depends on axioms:" in l]
+          assert len(lines) == 41, f"Expected 39 audited theorems, got {len(lines)}"
+          allowed = {"propext", "Quot.sound"}
+          for l in lines:
+              m = re.search(r"\[(.*)\]", l)
+              axs = {a.strip() for a in m.group(1).split(",") if a.strip()} if m else set()
+              bad = axs - allowed
+              assert not bad, f"Forbidden axioms in {l}: {bad}"
+          print("AXIOM_ALLOWLIST_PASS: 41/41 strictly within {propext, Quot.sound}")
+          PY
+      - name: Kernel replay with leanchecker --fresh
+        working-directory: lean
+        run: |
+          lake env leanchecker --fresh VirtualConjugation

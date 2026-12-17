@@ -1,0 +1,33 @@
+{
+  "ast_audit": [
+    0,
+    0,
+    0
+  ],
+  "certificates": {
+    "C01": {
+      "file": "C01.json",
+      "sha256": "945574be216b4a405f13e2d48f7cec04b482345cc7d6f52bbfa31f1fae508052"
+    },
+    "C02": {
+      "file": "C02.json",
+      "sha256": "e2ae2102fdf0280c2da8361354933d95823b84737c03bc8e44f5b19c9fe4c89b"
+    },
+    "C03": {
+      "file": "C03.json",
+      "sha256": "c77beecb1bc2fa2b72d7bd2adfec71a5c55fa6173fa14e083df5744d112de377"
+    },
+    "C04": {
+      "file": "C04.json",
+      "sha256": "ffa17822f583cf3ff7a1512de6479f2a9d92342e5806f605e66de1b853ca9611"
+    },
+    "C05": {
+      "file": "C05.json",
+      "sha256": "f7c9a241695eb0f51fbfc5c364b9ab2246b2cf85d1afc7361611b1bbffcb2f00"
+    },
+    "C06": {
+      "file": "C06.json",
+      "sha256": "298ddaea43282fca24500219c8bde5bf701b64a0a006ee7acab47fcf59358c10"
+    }
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "certificate": "C05",
+  "exact_ncrit_by_d": {
+    "4": {
+      "g_n": "169/105",
+      "n_crit": 9,
+      "pure_state_lb": "8/5",
+      "winning_mu": [
+        5,
+        4
+      ]
+    },
+    "5": {
+      "g_n": "11/5",
+      "n_crit": 6,
+      "pure_state_lb": "15/7",
+      "winning_mu": [
+        3,
+        3
+      ]
+    },
+    "6": {
+      "g_n": "203/75",
+      "n_crit": 5,
+      "pure_state_lb": "8/3",
+      "winning_mu": [
+        3,
+        2
+      ]
+    },
+    "7": {
+      "g_n": "7/2",
+      "n_crit": 4,
+      "pure_state_lb": "17/5",
+      "winning_mu": [
+        2,
+        2
+      ]
+    },
+    "8": {
+      "g_n": "4",
+      "n_crit": 4,
+      "pure_state_lb": "19/5",
+      "winning_mu": [
+        2,
+        2
+      ]
+    }
+  },
+  "samples": [
+    {
+      "d": 2,
+      "g_n": "2",
+      "n": 1,
+      "pure_lb": "2",
+      "residue_ub": "3",
+      "winning_mu": [
+        1
+      ]
+    },
+    {
+      "d": 2,
+      "g_n": "5/3",
+      "n": 2,
+      "pure_lb": "5/3",
+      "residue_ub": "2",
+      "winning_mu": [
+        2
+      ]
+    },
+    {
+      "d": 2,
+      "g_n": "3/2",
+      "n": 3,
+      "pure_lb": "3/2",
+      "residue_ub": "5/3",
+      "winning_mu": [
+        3
+      ]
+    },
+    {
+      "d": 2,
+      "g_n": "7/5",
+      "n": 4,
+      "pure_lb": "7/5",
+      "residue_ub": "3/2",
+      "winning_mu": [
+        4
+      ]
+    },
+    {
+      "d": 2,
+      "g_n": "4/3",
+      "n": 5,
+      "pure_lb": "4/3",
+      "residue_ub": "7/5",
+      "winning_mu": [
+        5
+      ]
+    },
+    {
+      "d": 2,
+      "g_n": "9/7",
+      "n": 6,
+      "pure_lb": "9/7",
+      "residue_ub": "4/3",
+      "winning_mu": [
+        6
+      ]
+    },
+    {
+      "d": 3,
+      "g_n": "3",
+      "n": 1,
+      "pure_lb": "3",
+      "residue_ub": "5",
+      "winning_mu": [
+        1
+      ]
+    },
+    {
+      "d": 3,
+      "g_n": "7/3",
+      "n": 2,
+      "pure_lb": "7/3",
+      "residue_ub": "3",
+      "winning_mu": [
+        2
+      ]
+    },
+    {
+      "d": 3,
+      "g_n": "2",
+      "n": 3,
+      "pure_lb": "2",
+      "residue_ub": "7/3",
+      "winning_mu": [
+        3
+      ]
+    },
+    {
+      "d": 3,
+      "g_n": "9/5",
+      "n": 4,
+      "pure_lb": "9/5",
+      "residue_ub": "2",
+      "winning_mu": [
+        4
+      ]
+    },
+    {
+      "d": 3,
+      "g_n": "5/3",
+      "n": 5,
+      "pure_lb": "5/3",
+      "residue_ub": "9/5",
+      "winning_mu": [
+        5
+      ]
+    },
+    {
+      "d": 3,
+      "g_n": "11/7",
+      "n": 6,
+      "pure_lb": "11/7",
+      "residue_ub": "5/3",
+      "winning_mu": [
+        6
+      ]
+    },
+    {
+      "d": 4,
+      "g_n": "4",
+      "n": 1,
+      "pure_lb": "4",
+      "residue_ub": "9",
+      "winning_mu": [
+        1
+      ]
+    },
+    {
+      "d": 4,
+      "g_n": "3",
+      "n": 2,
+      "pure_lb": "3",
+      "residue_ub": "5",
+      "winning_mu": [
+        2
+      ]
+    },
+    {
+      "d": 4,
+      "g_n": "5/2",
+      "n": 3,
+      "pure_lb": "5/2",
+      "residue_ub": "11/3",
+      "winning_mu": [
+        3
+      ]
+    },
+    {
+      "d": 4,
+      "g_n": "11/5",
+      "n": 4,
+      "pure_lb": "11/5",
+      "residue_ub": "3",
+      "winning_mu": [
+        4
+      ]
+    },
+    {
+      "d": 4,
+      "g_n": "2",
+      "n": 5,
+      "pure_lb": "2",
+      "residue_ub": "13/5",
+      "winning_mu": [
+        5
+      ]
+    },
+    {
+      "d": 4,
+      "g_n": "13/7",
+      "n": 6,
+      "pure_lb": "13/7",
+      "residue_ub": "7/3",
+      "winning_mu": [
+        6
+      ]
+    },
+    {
+      "d": 4,
+      "g_n": "169/105",
+      "n": 9,
+      "pure_lb": "8/5",
+      "residue_ub": "17/9",
+      "winning_mu": [
+        5,
+        4
+      ]
+    },
+    {
+      "d": 5,
+      "g_n": "5",
+      "n": 1,
+      "pure_lb": "5",
+      "residue_ub": "13",
+      "winning_mu": [
+        1
+      ]
+    },
+    {
+      "d": 5,
+      "g_n": "11/3",
+      "n": 2,
+      "pure_lb": "11/3",
+      "residue_ub": "7",
+      "winning_mu": [
+        2
+      ]
+    },
+    {
+      "d": 5,
+      "g_n": "3",
+      "n": 3,
+      "pure_lb": "3",
+      "residue_ub": "5",
+      "winning_mu": [
+        3
+      ]
+    },
+    {
+      "d": 5,
+      "g_n": "13/5",
+      "n": 4,
+      "pure_lb": "13/5",
+      "residue_ub": "4",
+      "winning_mu": [
+        4
+      ]
+    },
+    {
+      "d": 5,
+      "g_n": "7/3",
+      "n": 5,
+      "pure_lb": "7/3",
+      "residue_ub": "17/5",
+      "winning_mu": [
+        5
+      ]
+    },
+    {
+      "d": 5,
+      "g_n": "11/5",
+      "n": 6,
+      "pure_lb": "15/7",
+      "residue_ub": "3",
+      "winning_mu": [
+        3,
+        3
+      ]
+    },
+    {
+      "d": 6,
+      "g_n": "6",
+      "n": 1,
+      "pure_lb": "6",
+      "residue_ub": "19",
+      "winning_mu": [
+        1
+      ]
+    },
+    {
+      "d": 6,
+      "g_n": "13/3",
+      "n": 2,
+      "pure_lb": "13/3",
+      "residue_ub": "10",
+      "winning_mu": [
+        2
+      ]
+    },
+    {
+      "d": 6,
+      "g_n": "7/2",
+      "n": 3,
+      "pure_lb": "7/2",
+      "residue_ub": "7",
+      "winning_mu": [
+        3
+      ]
+    },
+    {
+      "d": 6,
+      "g_n": "3",
+      "n": 4,
+      "pure_lb": "3",
+      "residue_ub": "11/2",
+      "winning_mu": [
+        4
+      ]
+    },
+    {
+      "d": 6,
+      "g_n": "203/75",
+      "n": 5,
+      "pure_lb": "8/3",
+      "residue_ub": "23/5",
+      "winning_mu": [
+        3,
+        2
+      ]
+    }
+  ],
+  "title": "Exact Schur-Weyl State-Transposition Formula, Residue Bound & Mixed-State Phase Transitions",
+  "verified_entries": 43
+}

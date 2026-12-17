@@ -1,0 +1,9 @@
+name = "virtual_conjugation"
+version = "0.1.0"
+defaultTargets = ["VirtualConjugation", "AuditAxioms"]
+
+[[lean_lib]]
+name = "VirtualConjugation"
+
+[[lean_lib]]
+name = "AuditAxioms"
